@@ -109,12 +109,17 @@ main.page-main {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  height: 72px;
+  min-height: 76px;
+  padding: 8px 0;
 }
 
+/* Stack logo and tagline together as one header brand block, left-aligned on desktop & mobile */
 .brand-logo {
   display: inline-flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 2px;
   flex-shrink: 0;
 }
 
@@ -122,6 +127,14 @@ main.page-main {
   height: 44px;
   width: auto;
   display: block;
+}
+
+.brand-tagline {
+  font-size: 13px;
+  line-height: 1.2;
+  font-weight: 500;
+  color: var(--body-text);
+  white-space: nowrap;
 }
 
 .main-nav {
@@ -339,29 +352,46 @@ main.page-main {
   color: var(--body-text);
 }
 
+/* Circular doctor illustration frame with blue border and initials fallback */
 .doctor-avatar {
-  border-radius: 14px;
+  border-radius: 50%;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   font-weight: 700;
   position: relative;
   overflow: hidden;
   background: var(--section-bg);
-  color: var(--primary);
-  border: 1px solid var(--border-soft);
+  color: var(--white);
+  border: 2px solid var(--primary);
   flex-shrink: 0;
 }
 
-.doctor-avatar svg {
-  opacity: 0.9;
+.doctor-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-.doctor-avatar-initials {
-  font-size: 0.82rem;
+.doctor-avatar-fallback {
+  display: none;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary);
+  color: var(--white);
+  font-weight: 700;
   letter-spacing: 0.04em;
-  margin-top: -2px;
+}
+
+.doctor-avatar.is-fallback .doctor-avatar-img {
+  display: none;
+}
+
+.doctor-avatar.is-fallback .doctor-avatar-fallback {
+  display: flex;
 }
 
 .star-row {
@@ -652,8 +682,12 @@ main.page-main {
 }
 
 .doctor-card-top .doctor-avatar {
-  width: 72px;
-  height: 72px;
+  width: 64px;
+  height: 64px;
+}
+
+.doctor-card-top .doctor-avatar-fallback {
+  font-size: 1.15rem;
 }
 
 .doctor-card-info {
@@ -781,6 +815,10 @@ main.page-main {
   height: 46px;
 }
 
+.recent-item .doctor-avatar-fallback {
+  font-size: 0.9rem;
+}
+
 .recent-item-name {
   font-weight: 600;
   font-size: 0.92rem;
@@ -854,8 +892,12 @@ main.page-main {
 }
 
 .profile-hero-top .doctor-avatar {
-  width: 104px;
-  height: 104px;
+  width: 140px;
+  height: 140px;
+}
+
+.profile-hero-top .doctor-avatar-fallback {
+  font-size: 2.25rem;
 }
 
 .profile-hero-details {
