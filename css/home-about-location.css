@@ -433,6 +433,96 @@ textarea:focus-visible {
   justify-content: center;
 }
 
+/* Contact & Location Page */
+.ms-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.ms-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.65rem;
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius-btn);
+}
+
+.ms-contact-icon {
+  color: var(--ms-primary);
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.ms-contact-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ms-navy);
+}
+
+.ms-contact-link {
+  color: var(--ms-grey);
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.ms-contact-link:hover {
+  color: var(--ms-primary);
+  text-decoration: underline;
+}
+
+.ms-map-frame svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ms-landmarks-list {
+  padding-left: 1.15rem;
+  font-size: 0.92rem;
+  color: var(--ms-grey);
+}
+
+.ms-hours-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.ms-hours-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius-btn);
+  font-size: 0.92rem;
+  color: var(--ms-navy);
+}
+
+.ms-directions-panel {
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius-btn);
+  padding: 0.85rem;
+  font-size: 0.92rem;
+}
+
+.ms-field-error {
+  color: var(--ms-navy);
+  border-left: 3px solid var(--ms-primary);
+  padding-left: 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.ms-input.is-invalid-input {
+  border-color: var(--ms-primary);
+  border-width: 2px;
+}
+
 /* Shared Footer */
 .ms-footer {
   background-color: var(--ms-white);
