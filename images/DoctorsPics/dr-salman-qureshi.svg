@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Illustration of Dr. Salman Qureshi">
+  <rect width="160" height="160" fill="#eff6ff"/>
+  <circle cx="80" cy="82" r="68" fill="#dbeafe"/>
+  <!-- Shirt & white coat -->
+  <path d="M26 160 C28 122, 48 110, 80 110 C112 110, 132 122, 134 160 Z" fill="#1d4ed8"/>
+  <path d="M24 160 C26 122, 46 110, 67 108 L80 146 L93 108 C114 110, 134 122, 136 160 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M67 108 L55 126 L68 131 L80 146 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M93 108 L105 126 L92 131 L80 146 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <!-- Neck -->
+  <path d="M69 91 v18 c0 6 22 6 22 0 v-18 z" fill="#cc8e63"/>
+  <ellipse cx="80" cy="96" rx="11" ry="4" fill="#aa6f47" opacity="0.45"/>
+  <!-- Stethoscope -->
+  <path d="M59 109 C64 122, 96 122, 101 109" fill="none" stroke="#334155" stroke-width="3.8" stroke-linecap="round"/>
+  <path d="M59 109 C51 118, 50 130, 56 139" fill="none" stroke="#334155" stroke-width="3.8" stroke-linecap="round"/>
+  <path d="M101 109 C109 118, 110 130, 104 139" fill="none" stroke="#334155" stroke-width="3.8" stroke-linecap="round"/>
+  <circle cx="56" cy="140" r="3.2" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="104" cy="140" r="6.5" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+  <circle cx="104" cy="140" r="2.6" fill="#e2e8f0"/>
+  <!-- Face -->
+  <circle cx="52" cy="68" r="6.5" fill="#cc8e63"/>
+  <circle cx="108" cy="68" r="6.5" fill="#cc8e63"/>
+  <ellipse cx="80" cy="66" rx="27" ry="32" fill="#cc8e63"/>
+  <!-- Neat combed hair -->
+  <path d="M52 60 C51 32, 109 32, 108 60 C102 47, 92 44, 82 44 C70 44, 58 49, 52 60 Z" fill="#271911"/>
+  <!-- Features & thin round glasses -->
+  <path d="M63 56 Q69 53 75 56" fill="none" stroke="#271911" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M85 56 Q91 53 97 56" fill="none" stroke="#271911" stroke-width="2.1" stroke-linecap="round"/>
+  <circle cx="69" cy="65" r="3" fill="#1e293b"/>
+  <circle cx="91" cy="65" r="3" fill="#1e293b"/>
+  <circle cx="70" cy="63.8" r="1" fill="#ffffff"/>
+  <circle cx="92" cy="63.8" r="1" fill="#ffffff"/>
+  <circle cx="69" cy="65" r="8" fill="none" stroke="#334155" stroke-width="1.6"/>
+  <circle cx="91" cy="65" r="8" fill="none" stroke="#334155" stroke-width="1.6"/>
+  <line x1="77" y1="65" x2="83" y2="65" stroke="#334155" stroke-width="1.6"/>
+  <path d="M80 65 Q78 73 82 74" fill="none" stroke="#aa6f47" stroke-width="2" stroke-linecap="round"/>
+  <path d="M70 81 Q80 88 90 81" fill="none" stroke="#6b2b1a" stroke-width="2.3" stroke-linecap="round"/>
+</svg>
