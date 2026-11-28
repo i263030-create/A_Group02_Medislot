@@ -68,6 +68,7 @@
     {
       id: 'dr-ayesha-khan',
       name: 'Dr. Ayesha Khan',
+      image: 'images/doctors/dr-ayesha-khan.svg',
       speciality: 'Cardiology',
       qualifications: 'MBBS, FCPS (Cardiology)',
       gender: 'Female',
@@ -122,6 +123,7 @@
     {
       id: 'dr-omar-farooq',
       name: 'Dr. Omar Farooq',
+      image: 'images/doctors/dr-omar-farooq.svg',
       speciality: 'Cardiology',
       qualifications: 'MBBS, FCPS (Medicine), FCPS (Cardiology)',
       gender: 'Male',
@@ -167,6 +169,7 @@
     {
       id: 'dr-zara-malik',
       name: 'Dr. Zara Malik',
+      image: 'images/doctors/dr-zara-malik.svg',
       speciality: 'Dermatology',
       qualifications: 'MBBS, FCPS (Dermatology)',
       gender: 'Female',
@@ -212,6 +215,7 @@
     {
       id: 'dr-daniel-reed',
       name: 'Dr. Daniel Reed',
+      image: 'images/doctors/dr-daniel-reed.svg',
       speciality: 'Dermatology',
       qualifications: 'MBBS, FCPS (Dermatology)',
       gender: 'Male',
@@ -242,6 +246,7 @@
     {
       id: 'dr-hamza-sheikh',
       name: 'Dr. Hamza Sheikh',
+      image: 'images/doctors/dr-hamza-sheikh.svg',
       speciality: 'General Physician',
       qualifications: 'MBBS, FCPS (Medicine)',
       gender: 'Male',
@@ -295,6 +300,7 @@
     {
       id: 'dr-maryam-noor',
       name: 'Dr. Maryam Noor',
+      image: 'images/doctors/dr-maryam-noor.svg',
       speciality: 'General Physician',
       qualifications: 'MBBS, FCPS (Family Medicine)',
       gender: 'Female',
@@ -333,6 +339,7 @@
     {
       id: 'dr-tariq-mehmood',
       name: 'Dr. Tariq Mehmood',
+      image: 'images/doctors/dr-tariq-mehmood.svg',
       speciality: 'Orthopedics',
       qualifications: 'MBBS, FCPS (Orthopedic Surgery)',
       gender: 'Male',
@@ -378,6 +385,7 @@
     {
       id: 'dr-elena-vance',
       name: 'Dr. Elena Vance',
+      image: 'images/doctors/dr-elena-vance.svg',
       speciality: 'Orthopedics',
       qualifications: 'MBBS, FCPS (Orthopedics)',
       gender: 'Female',
@@ -423,6 +431,7 @@
     {
       id: 'dr-salman-qureshi',
       name: 'Dr. Salman Qureshi',
+      image: 'images/doctors/dr-salman-qureshi.svg',
       speciality: 'Neurology',
       qualifications: 'MBBS, FCPS (Neurology)',
       gender: 'Male',
@@ -468,6 +477,7 @@
     {
       id: 'dr-hina-zaidi',
       name: 'Dr. Hina Zaidi',
+      image: 'images/doctors/dr-hina-zaidi.svg',
       speciality: 'Pediatrics',
       qualifications: 'MBBS, FCPS (Pediatrics)',
       gender: 'Female',
