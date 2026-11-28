@@ -253,6 +253,164 @@ textarea:focus-visible {
   margin: 0 auto 2rem;
 }
 
+/* Shared Module Notice Banner */
+.ms-module-notice {
+  background-color: var(--ms-white);
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius-btn);
+  padding: 0.75rem 1rem;
+  margin-top: 1rem;
+  color: var(--ms-navy);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  box-shadow: var(--ms-shadow-card);
+}
+
+.ms-btn-sm {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+/* Form Inputs & Labels */
+.ms-form-label {
+  display: block;
+  color: var(--ms-navy);
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.ms-input {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius-btn);
+  background-color: var(--ms-white);
+  color: var(--ms-navy);
+  font-size: 1rem;
+}
+
+.ms-helper-text {
+  font-size: 0.9rem;
+  color: var(--ms-grey);
+}
+
+.ms-alert-box {
+  background-color: var(--ms-white);
+  border: 1px solid var(--ms-navy);
+  border-left: 4px solid var(--ms-primary);
+  border-radius: var(--ms-radius-btn);
+  padding: 0.75rem 1rem;
+  color: var(--ms-navy);
+  font-weight: 600;
+}
+
+/* Home Page — Search, Badges, Icons & Carousel */
+.ms-search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.ms-search-row .ms-input {
+  flex: 1 1 220px;
+}
+
+.ms-step-badge {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius-btn);
+  background-color: var(--ms-white);
+  color: var(--ms-primary);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.ms-icon-circle {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: 1px solid var(--ms-border);
+  background-color: var(--ms-white);
+  color: var(--ms-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ms-meta-tag {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ms-navy);
+}
+
+.ms-carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ms-arrow-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  font-size: 1.15rem;
+}
+
+.ms-testimonial-card {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ms-rating-stars {
+  font-size: 1.25rem;
+  letter-spacing: 0.12rem;
+}
+
+.ms-star-filled {
+  color: var(--ms-primary);
+}
+
+.ms-star-empty {
+  color: var(--ms-border);
+}
+
+.ms-quote {
+  font-size: 1.05rem;
+  color: var(--ms-navy);
+}
+
+.ms-quote-author {
+  font-weight: 700;
+  color: var(--ms-navy);
+}
+
+.ms-carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.ms-carousel-dot {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--ms-primary);
+  background-color: var(--ms-white);
+  cursor: pointer;
+}
+
+.ms-carousel-dot.is-active {
+  background-color: var(--ms-primary);
+}
+
 /* Shared Footer */
 .ms-footer {
   background-color: var(--ms-white);
