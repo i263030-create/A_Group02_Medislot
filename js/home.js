@@ -452,6 +452,20 @@
       });
     }
 
+    // Keyboard arrow support when focus is inside carousel
+    var carouselWrapper = slideCard.closest(".ms-carousel");
+    if (carouselWrapper) {
+      carouselWrapper.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowLeft") {
+          currentIndex = (currentIndex - 1 + items.length) % items.length;
+          renderSlide(currentIndex);
+        } else if (event.key === "ArrowRight") {
+          currentIndex = (currentIndex + 1) % items.length;
+          renderSlide(currentIndex);
+        }
+      });
+    }
+
     dotsContainer.addEventListener("click", function (event) {
       var dot = event.target.closest("[data-slide-index]");
       if (!dot) return;

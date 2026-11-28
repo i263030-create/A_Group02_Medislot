@@ -158,8 +158,266 @@
     }
   }
 
+  // 3. Contact Form: live validation, 500-char counter, and safe localStorage draft
+  function initContactForm() {
+    var DRAFT_STORAGE_KEY = "medislot_contact_draft_v1";
+    var MAX_MESSAGE_CHARS = 500;
+
+    var form = document.getElementById("contactForm");
+    var nameInput = document.getElementById("contactName");
+    var emailInput = document.getElementById("contactEmail");
+    var messageInput = document.getElementById("contactMessage");
+
+    var nameError = document.getElementById("contactNameError");
+    var emailError = document.getElementById("contactEmailError");
+    var messageError = document.getElementById("contactMessageError");
+    var charCountEl = document.getElementById("messageCharCount");
+    var draftBanner = document.getElementById("draftStatusBanner");
+    var statusBanner = document.getElementById("contactFormStatus");
+    var clearDraftBtn = document.getElementById("clearDraftBtn");
+
+    if (!form || !nameInput || !emailInput || !messageInput) return;
+
+    var touched = {
+      name: false,
+      email: false,
+      message: false
+    };
+
+    function safeRemoveDraft() {
+      try {
+        window.localStorage.removeItem(DRAFT_STORAGE_KEY);
+      } catch (err) {
+        // Ignore storage restrictions in private mode
+      }
+    }
+
+    function safeLoadDraft() {
+      try {
+        var raw = window.localStorage.getItem(DRAFT_STORAGE_KEY);
+        if (!raw) return null;
+        var parsed = JSON.parse(raw);
+        if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+          safeRemoveDraft();
+          return null;
+        }
+        return {
+          name: typeof parsed.name === "string" ? parsed.name : "",
+          email: typeof parsed.email === "string" ? parsed.email : "",
+          message: typeof parsed.message === "string" ? parsed.message.slice(0, MAX_MESSAGE_CHARS) : ""
+        };
+      } catch (err) {
+        // Corrupted JSON in localStorage: clear it safely so the page never breaks
+        safeRemoveDraft();
+        return null;
+      }
+    }
+
+    function safeSaveDraft() {
+      var draftData = {
+        name: nameInput.value,
+        email: emailInput.value,
+        message: messageInput.value.slice(0, MAX_MESSAGE_CHARS)
+      };
+
+      if (!draftData.name && !draftData.email && !draftData.message) {
+        safeRemoveDraft();
+        return;
+      }
+
+      try {
+        window.localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draftData));
+      } catch (err) {
+        // Ignore storage quota errors gracefully
+      }
+    }
+
+    function updateCharCounter() {
+      if (messageInput.value.length > MAX_MESSAGE_CHARS) {
+        messageInput.value = messageInput.value.slice(0, MAX_MESSAGE_CHARS);
+      }
+      var len = messageInput.value.length;
+      if (charCountEl) {
+        charCountEl.textContent =
+          len >= MAX_MESSAGE_CHARS
+            ? len + " / " + MAX_MESSAGE_CHARS + " characters (limit reached)"
+            : len + " / " + MAX_MESSAGE_CHARS + " characters";
+      }
+    }
+
+    function setFieldError(inputEl, errorEl, message) {
+      if (message) {
+        inputEl.setAttribute("aria-invalid", "true");
+        inputEl.classList.add("is-invalid-input");
+        if (errorEl) {
+          errorEl.textContent = message;
+          errorEl.hidden = false;
+        }
+        return false;
+      }
+      inputEl.removeAttribute("aria-invalid");
+      inputEl.classList.remove("is-invalid-input");
+      if (errorEl) {
+        errorEl.textContent = "";
+        errorEl.hidden = true;
+      }
+      return true;
+    }
+
+    function validateName(showError) {
+      var val = nameInput.value.trim();
+      var error = "";
+      if (!val) {
+        error = "Please enter your full name.";
+      } else if (val.length < 2) {
+        error = "Full name must be at least 2 characters long.";
+      }
+      if (showError) setFieldError(nameInput, nameError, error);
+      return error === "";
+    }
+
+    function validateEmail(showError) {
+      var val = emailInput.value.trim();
+      var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      var error = "";
+      if (!val) {
+        error = "Please enter your email address.";
+      } else if (!emailPattern.test(val)) {
+        error = "Please enter a valid email address (for example, name@example.com).";
+      }
+      if (showError) setFieldError(emailInput, emailError, error);
+      return error === "";
+    }
+
+    function validateMessage(showError) {
+      var val = messageInput.value.trim();
+      var error = "";
+      if (!val) {
+        error = "Please enter your message.";
+      } else if (val.length < 10) {
+        error = "Message must be at least 10 characters long.";
+      } else if (messageInput.value.length > MAX_MESSAGE_CHARS) {
+        error = "Message cannot exceed 500 characters.";
+      }
+      if (showError) setFieldError(messageInput, messageError, error);
+      return error === "";
+    }
+
+    // Restore any saved draft on page load
+    var savedDraft = safeLoadDraft();
+    if (savedDraft && (savedDraft.name || savedDraft.email || savedDraft.message)) {
+      nameInput.value = savedDraft.name;
+      emailInput.value = savedDraft.email;
+      messageInput.value = savedDraft.message;
+      if (draftBanner) {
+        draftBanner.textContent = "Saved draft restored from this browser.";
+        draftBanner.hidden = false;
+      }
+    }
+    updateCharCounter();
+
+    // Live input listeners: save draft and validate touched fields
+    nameInput.addEventListener("input", function () {
+      safeSaveDraft();
+      if (touched.name) validateName(true);
+    });
+    nameInput.addEventListener("blur", function () {
+      touched.name = true;
+      validateName(true);
+    });
+
+    emailInput.addEventListener("input", function () {
+      safeSaveDraft();
+      if (touched.email) validateEmail(true);
+    });
+    emailInput.addEventListener("blur", function () {
+      touched.email = true;
+      validateEmail(true);
+    });
+
+    messageInput.addEventListener("input", function () {
+      updateCharCounter();
+      safeSaveDraft();
+      if (touched.message) validateMessage(true);
+    });
+    messageInput.addEventListener("blur", function () {
+      touched.message = true;
+      validateMessage(true);
+    });
+
+    // Clear Draft button
+    if (clearDraftBtn) {
+      clearDraftBtn.addEventListener("click", function () {
+        form.reset();
+        touched.name = false;
+        touched.email = false;
+        touched.message = false;
+        setFieldError(nameInput, nameError, "");
+        setFieldError(emailInput, emailError, "");
+        setFieldError(messageInput, messageError, "");
+        updateCharCounter();
+        safeRemoveDraft();
+        if (statusBanner) statusBanner.hidden = true;
+        if (draftBanner) {
+          draftBanner.textContent = "Draft cleared.";
+          draftBanner.hidden = false;
+        }
+        nameInput.focus();
+      });
+    }
+
+    // Form submit validation
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      touched.name = true;
+      touched.email = true;
+      touched.message = true;
+
+      var isNameValid = validateName(true);
+      var isEmailValid = validateEmail(true);
+      var isMessageValid = validateMessage(true);
+
+      if (!isNameValid || !isEmailValid || !isMessageValid) {
+        if (statusBanner) statusBanner.hidden = true;
+        if (!isNameValid) {
+          nameInput.focus();
+        } else if (!isEmailValid) {
+          emailInput.focus();
+        } else {
+          messageInput.focus();
+        }
+        return;
+      }
+
+      var senderName = nameInput.value.trim();
+      var refNumber = "#MSG" + String(Date.now()).slice(-4);
+
+      form.reset();
+      touched.name = false;
+      touched.email = false;
+      touched.message = false;
+      setFieldError(nameInput, nameError, "");
+      setFieldError(emailInput, emailError, "");
+      setFieldError(messageInput, messageError, "");
+      updateCharCounter();
+      safeRemoveDraft();
+
+      if (draftBanner) draftBanner.hidden = true;
+      if (statusBanner) {
+        statusBanner.textContent =
+          "Thank you, " +
+          senderName +
+          ". Your message has been sent to MediSlot Clinic (Reference " +
+          refNumber +
+          ").";
+        statusBanner.hidden = false;
+      }
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initSharedNavigation();
     initLocationDetails();
+    initContactForm();
   });
 })();
