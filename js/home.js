@@ -75,6 +75,14 @@
         var isOpen = primaryNav.classList.toggle("is-open");
         menuToggle.setAttribute("aria-expanded", String(isOpen));
       });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && primaryNav.classList.contains("is-open")) {
+          primaryNav.classList.remove("is-open");
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuToggle.focus();
+        }
+      });
     }
 
     // Handle teammate module links politely so there are no dead links
