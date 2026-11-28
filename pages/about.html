@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Learn about MediSlot Clinic — our story, mission and vision, clinic values, medical team, and patient care milestones.">
+  <meta name="description" content="Learn about MediSlot Clinic — our background story, mission and vision, core values, medical team, and clinic milestones.">
   <title>MediSlot | About Clinic</title>
   <!-- Bootstrap 5 CSS only via CDN (no Bootstrap JS) -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
@@ -42,10 +42,92 @@
   </header>
 
   <main id="mainContent">
-    <div class="container py-5 text-center">
-      <h1>About Our Clinic</h1>
-      <p>Care today, healthier tomorrow.</p>
+    <div class="container">
+      <div id="moduleNotice" class="ms-module-notice" role="status" aria-live="polite" hidden></div>
     </div>
+
+    <!-- Background Story Section -->
+    <section class="ms-section" aria-labelledby="aboutStoryHeading">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-12 col-lg-7 text-center text-lg-start">
+            <span class="ms-step-badge mb-3">Care Today, Healthier Tomorrow</span>
+            <h1 id="aboutStoryHeading" class="display-5 mb-3">About Our Clinic</h1>
+            <p class="mb-3">
+              Founded in 2016 at 123 Clinic, Street No. 5, Health City, MediSlot Clinic is a modern healthcare center dedicated to providing reliable medical care with compassion and professionalism.
+            </p>
+            <p class="mb-4">
+              Our doctors and care coordinators work together to eliminate long waiting rooms by combining same-day diagnostics, preventive checkups, and effortless online appointment scheduling.
+            </p>
+            <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+              <a href="../index.html#quick-booking" class="ms-btn-primary">Book Appointment</a>
+              <a href="location.html" class="ms-btn-outline">Visit Our Clinic</a>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-5">
+            <div class="ms-card">
+              <svg viewBox="0 0 320 220" width="320" height="220" role="img" aria-label="MediSlot Clinic building illustration with medical cross and welcoming entrance">
+                <rect x="20" y="20" width="280" height="180" rx="16" fill="#ffffff" stroke="#dbeafe" stroke-width="2" />
+                <rect x="85" y="54" width="150" height="114" rx="12" fill="#ffffff" stroke="#16355f" stroke-width="2.5" />
+                <rect x="142" y="122" width="36" height="46" rx="6" fill="#dbeafe" stroke="#16355f" stroke-width="2" />
+                <circle cx="160" cy="88" r="18" fill="#dbeafe" />
+                <path d="M160 79v18M151 88h18" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round" />
+                <text x="160" y="188" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#16355f">MediSlot Health City Center</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animated Counters Section -->
+    <section class="ms-section" aria-labelledby="countersHeading">
+      <div class="container">
+        <div class="ms-section-header">
+          <h2 id="countersHeading">MediSlot in Numbers</h2>
+          <p>Trusted care milestones achieved with our patients across Health City.</p>
+        </div>
+
+        <div id="aboutCountersGrid" class="row g-4"></div>
+      </div>
+    </section>
+
+    <!-- Our Mission & Vision Section -->
+    <section class="ms-section" aria-labelledby="missionVisionHeading">
+      <div class="container">
+        <div class="ms-section-header">
+          <h2 id="missionVisionHeading">Our Mission &amp; Vision</h2>
+          <p>Guiding principles behind every consultation and follow-up visit.</p>
+        </div>
+
+        <div id="missionVisionGrid" class="row g-4"></div>
+      </div>
+    </section>
+
+    <!-- Clinic Values Section -->
+    <section class="ms-section" aria-labelledby="valuesHeading">
+      <div class="container">
+        <div class="ms-section-header">
+          <h2 id="valuesHeading">Our Core Values</h2>
+          <p>Standards our physicians and clinic support staff uphold every day.</p>
+        </div>
+
+        <div id="valuesGrid" class="row g-4"></div>
+      </div>
+    </section>
+
+    <!-- Medical Team Section -->
+    <section id="team" class="ms-section" aria-labelledby="teamHeading">
+      <div class="container">
+        <div class="ms-section-header">
+          <h2 id="teamHeading">Meet Our Medical Team</h2>
+          <p>Experienced specialists dedicated to attentive, unhurried patient care.</p>
+        </div>
+
+        <div id="teamGrid" class="row g-4"></div>
+      </div>
+    </section>
   </main>
 
   <!-- Shared Site Footer -->
@@ -69,5 +151,8 @@
       <li><a href="../index.html#quick-booking" class="ms-bottom-link">Book</a></li>
     </ul>
   </nav>
+
+  <script src="../js/data-about.js"></script>
+  <script src="../js/about.js"></script>
 </body>
 </html>
