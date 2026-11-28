@@ -85,14 +85,38 @@
     return '<span class="star-row"' + aria + '>' + stars + '</span>';
   }
 
+  // Render doctor avatar SVG with initials-in-blue-circle fallback on load error
   function renderAvatarHtml(doctor) {
+    var doc = doctor || {};
+    // Avoid duplicating "Dr." when doctor.name already includes the title
+    var cleanName = String(doc.name || '').replace(/^Dr\.\s*/i, '');
+    var altText = cleanName ? 'Illustration of Dr. ' + cleanName : 'Doctor illustration';
+    var initials = doc.initials || 'MD';
+    var hasImage = typeof doc.image === 'string' && doc.image.trim().length > 0;
+
+    if (!hasImage) {
+      return (
+        '<div class="doctor-avatar is-fallback">' +
+        '  <span class="doctor-avatar-fallback" aria-label="' +
+        escapeHtml(altText) +
+        '">' +
+        escapeHtml(initials) +
+        '</span>' +
+        '</div>'
+      );
+    }
+
     return (
-      '<div class="doctor-avatar" aria-hidden="true">' +
-      '<svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">' +
-      '<path d="M12 12a4.5 4.5 0 100-9 4.5 4.5 0 000 9zm0 2c-4.418 0-8 2.239-8 5v1h16v-1c0-2.761-3.582-5-8-5z"/>' +
-      '</svg>' +
-      '<span class="doctor-avatar-initials">' +
-      escapeHtml(doctor.initials || 'MD') +
+      '<div class="doctor-avatar">' +
+      '  <img src="' +
+      escapeHtml(doc.image) +
+      '" alt="' +
+      escapeHtml(altText) +
+      '" class="doctor-avatar-img" onerror="if(this.parentNode)this.parentNode.classList.add(\'is-fallback\')">' +
+      '  <span class="doctor-avatar-fallback" aria-label="' +
+      escapeHtml(altText) +
+      '">' +
+      escapeHtml(initials) +
       '</span>' +
       '</div>'
     );
@@ -198,6 +222,7 @@
         '  <div class="container header-inner">' +
         '    <a class="brand-logo" href="doctors.html" aria-label="MediSlot Home">' +
         '      <img src="images/logo.png" alt="MediSlot logo" class="brand-logo-img">' +
+        '      <span class="brand-tagline">Your Health, Your Priority</span>' +
         '    </a>' +
         '    <nav class="main-nav" aria-label="Primary Navigation">' +
         linksHtml +
