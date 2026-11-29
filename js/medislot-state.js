@@ -309,14 +309,14 @@ window.MedislotState = (function () {
               } else {
                 showToast(
                   label +
-                    " belongs to another team member's module and has not been added yet. Use Services & Fees, Book Appointment, or My Account."
+                    " belongs to another team member's module and has not been added yet. Use Services & Fees, Book Appointment, or Health Hub."
                 );
               }
             })
             .catch(function () {
               showToast(
                 label +
-                  " page is not in the workspace yet. Use Services & Fees, Book Appointment, or My Account."
+                  " page is not in the workspace yet. Use Services & Fees, Book Appointment, or Health Hub."
               );
             });
         }
