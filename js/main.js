@@ -1,14 +1,16 @@
 /**
- * MediSlot — Page 1 (Health Articles) Interactive Behavior
- * Handles mobile navigation toggle, category pill filtering, live search,
- * localStorage-persisted saved articles, saved popover list, pagination,
- * and the full-article reader modal.
+ * MediSlot — Interactive Behavior
+ * Shared: mobile navigation toggle, upcoming-page toast notifications.
+ * Page 1 (Health Articles): category filtering, live search, localStorage saved list, pagination, modal.
+ * Page 2 (Health Packages): JS-rendered package cards, localStorage confirmation, compare table, BMI calculator.
+ * Page 3 (FAQ & Insurance): JS-rendered single-open FAQ accordion, live question search, feedback form validation.
  */
 
 (function () {
   "use strict";
 
   const STORAGE_KEY = "medislot_saved_articles";
+  const PACKAGE_STORAGE_KEY = "medislot_selected_package";
   const CARDS_PER_PAGE = 6;
 
   // Article dataset (18 items across 5 categories = 3 pages of 6 cards)
@@ -250,342 +252,30 @@
     }
   ];
 
-  // Application State
-  const state = {
-    activeCategory: "All",
-    searchQuery: "",
-    currentPage: 1,
-    savedIds: loadSavedIds(),
-    openArticleId: null
-  };
-
-  // DOM References
+  // Shared DOM References
   const mobileMenuBtn = document.getElementById("mobileMenuBtn");
   const primaryNav = document.getElementById("primaryNav");
-  const categoryPills = document.getElementById("categoryPills");
-  const articleSearch = document.getElementById("articleSearch");
-  const savedDropdownBtn = document.getElementById("savedDropdownBtn");
-  const savedCountEl = document.getElementById("savedCount");
-  const savedPopover = document.getElementById("savedPopover");
-  const savedPopoverBody = document.getElementById("savedPopoverBody");
-  const articlesGrid = document.getElementById("articlesGrid");
-  const emptyState = document.getElementById("emptyState");
-  const clearFilterBtn = document.getElementById("clearFilterBtn");
-  const paginationNav = document.getElementById("paginationNav");
-  const prevPageBtn = document.getElementById("prevPageBtn");
-  const nextPageBtn = document.getElementById("nextPageBtn");
-  const pageIndicator = document.getElementById("pageIndicator");
-
-  const articleModal = document.getElementById("articleModal");
-  const modalCategory = document.getElementById("modalCategory");
-  const modalStarBtn = document.getElementById("modalStarBtn");
-  const modalCloseBtn = document.getElementById("modalCloseBtn");
-  const modalDoneBtn = document.getElementById("modalDoneBtn");
-  const modalImage = document.getElementById("modalImage");
-  const modalTitle = document.getElementById("modalTitle");
-  const modalMeta = document.getElementById("modalMeta");
-  const modalBody = document.getElementById("modalBody");
   const toastNotice = document.getElementById("toastNotice");
 
   let toastTimer = null;
-  let lastFocusedElement = null;
 
   // =========================================================================
-  // Persistence Helpers
-  // =========================================================================
-  function loadSavedIds() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return [];
-      const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : [];
-    } catch (_err) {
-      return [];
-    }
-  }
-
-  function persistSavedIds() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.savedIds));
-    } catch (_err) {
-      // Ignore storage quota / privacy mode errors gracefully
-    }
-  }
-
-  function isSaved(articleId) {
-    return state.savedIds.includes(articleId);
-  }
-
-  function toggleSaved(articleId) {
-    if (isSaved(articleId)) {
-      state.savedIds = state.savedIds.filter(function (id) {
-        return id !== articleId;
-      });
-    } else {
-      state.savedIds.push(articleId);
-    }
-    persistSavedIds();
-    updateSavedUI();
-    renderArticles();
-    if (state.openArticleId === articleId) {
-      syncModalStarButton(articleId);
-    }
-  }
-
-  // =========================================================================
-  // Filtering & Pagination
-  // =========================================================================
-  function getFilteredArticles() {
-    const query = state.searchQuery.trim().toLowerCase();
-    return ARTICLES.filter(function (article) {
-      const matchesCategory =
-        state.activeCategory === "All" || article.category === state.activeCategory;
-      if (!matchesCategory) return false;
-      if (!query) return true;
-
-      const searchable = [
-        article.title,
-        article.category,
-        article.author,
-        article.paragraphs.join(" ")
-      ]
-        .join(" ")
-        .toLowerCase();
-
-      return searchable.includes(query);
-    });
-  }
-
-  function renderArticles() {
-    const filtered = getFilteredArticles();
-    const totalPages = Math.max(1, Math.ceil(filtered.length / CARDS_PER_PAGE));
-
-    if (state.currentPage > totalPages) {
-      state.currentPage = totalPages;
-    }
-
-    if (filtered.length === 0) {
-      articlesGrid.innerHTML = "";
-      articlesGrid.hidden = true;
-      emptyState.hidden = false;
-      paginationNav.hidden = true;
-      return;
-    }
-
-    articlesGrid.hidden = false;
-    emptyState.hidden = true;
-    paginationNav.hidden = false;
-
-    const startIndex = (state.currentPage - 1) * CARDS_PER_PAGE;
-    const pageItems = filtered.slice(startIndex, startIndex + CARDS_PER_PAGE);
-
-    const fragment = document.createDocumentFragment();
-    pageItems.forEach(function (article) {
-      fragment.appendChild(createArticleCard(article));
-    });
-
-    articlesGrid.innerHTML = "";
-    articlesGrid.appendChild(fragment);
-
-    pageIndicator.textContent = "Page " + state.currentPage + " of " + totalPages;
-    prevPageBtn.disabled = state.currentPage <= 1;
-    nextPageBtn.disabled = state.currentPage >= totalPages;
-  }
-
-  function createArticleCard(article) {
-    const saved = isSaved(article.id);
-    const card = document.createElement("article");
-    card.className = "article-card";
-
-    // Photo frame + star save button
-    const photoWrap = document.createElement("div");
-    photoWrap.className = "article-photo";
-
-    const img = document.createElement("img");
-    img.src = article.image;
-    img.alt = article.category + " illustration";
-    img.loading = "lazy";
-
-    const starBtn = document.createElement("button");
-    starBtn.type = "button";
-    starBtn.className = "star-btn" + (saved ? " is-saved" : "");
-    starBtn.setAttribute("aria-pressed", String(saved));
-    starBtn.setAttribute(
-      "aria-label",
-      (saved ? "Remove " : "Save ") + article.title + (saved ? " from saved" : " for later")
-    );
-    starBtn.innerHTML = saved ? "&#9733;" : "&#9734;";
-    starBtn.addEventListener("click", function () {
-      toggleSaved(article.id);
-    });
-
-    photoWrap.appendChild(img);
-    photoWrap.appendChild(starBtn);
-
-    // Card body
-    const body = document.createElement("div");
-    body.className = "article-content";
-
-    const badge = document.createElement("span");
-    badge.className = "category-badge";
-    badge.textContent = article.category;
-
-    const title = document.createElement("h2");
-    title.className = "article-title";
-    title.textContent = article.title;
-
-    const meta = document.createElement("p");
-    meta.className = "article-meta";
-    meta.textContent = article.readTime + " \u00B7 " + article.author;
-
-    const readMoreBtn = document.createElement("button");
-    readMoreBtn.type = "button";
-    readMoreBtn.className = "btn btn-outline-blue read-more-btn";
-    readMoreBtn.textContent = "Read More";
-    readMoreBtn.addEventListener("click", function () {
-      openArticleModal(article.id);
-    });
-
-    body.appendChild(badge);
-    body.appendChild(title);
-    body.appendChild(meta);
-    body.appendChild(readMoreBtn);
-
-    card.appendChild(photoWrap);
-    card.appendChild(body);
-    return card;
-  }
-
-  // =========================================================================
-  // Saved Dropdown Popover
-  // =========================================================================
-  function updateSavedUI() {
-    const validSaved = ARTICLES.filter(function (article) {
-      return isSaved(article.id);
-    });
-
-    savedCountEl.textContent = String(validSaved.length);
-
-    if (validSaved.length === 0) {
-      savedPopoverBody.innerHTML =
-        '<p class="saved-popover-empty">No saved articles yet.</p>';
-      return;
-    }
-
-    const list = document.createElement("ul");
-    list.className = "saved-list";
-
-    validSaved.forEach(function (article) {
-      const li = document.createElement("li");
-      li.className = "saved-item";
-
-      const openBtn = document.createElement("button");
-      openBtn.type = "button";
-      openBtn.className = "saved-item-open";
-      openBtn.textContent = article.title;
-      openBtn.addEventListener("click", function () {
-        closeSavedPopover();
-        openArticleModal(article.id);
-      });
-
-      const removeBtn = document.createElement("button");
-      removeBtn.type = "button";
-      removeBtn.className = "saved-item-remove";
-      removeBtn.setAttribute("aria-label", "Remove " + article.title);
-      removeBtn.innerHTML = "&times;";
-      removeBtn.addEventListener("click", function (event) {
-        event.stopPropagation();
-        toggleSaved(article.id);
-      });
-
-      li.appendChild(openBtn);
-      li.appendChild(removeBtn);
-      list.appendChild(li);
-    });
-
-    savedPopoverBody.innerHTML = "";
-    savedPopoverBody.appendChild(list);
-  }
-
-  function toggleSavedPopover() {
-    const isOpen = !savedPopover.hidden;
-    savedPopover.hidden = isOpen;
-    savedDropdownBtn.setAttribute("aria-expanded", String(!isOpen));
-  }
-
-  function closeSavedPopover() {
-    if (!savedPopover.hidden) {
-      savedPopover.hidden = true;
-      savedDropdownBtn.setAttribute("aria-expanded", "false");
-    }
-  }
-
-  // =========================================================================
-  // Full Article Modal
-  // =========================================================================
-  function syncModalStarButton(articleId) {
-    const saved = isSaved(articleId);
-    modalStarBtn.className = "star-btn" + (saved ? " is-saved" : "");
-    modalStarBtn.setAttribute("aria-pressed", String(saved));
-    modalStarBtn.setAttribute(
-      "aria-label",
-      saved ? "Remove from saved articles" : "Save article for later"
-    );
-    modalStarBtn.innerHTML = saved ? "&#9733;" : "&#9734;";
-  }
-
-  function openArticleModal(articleId) {
-    const article = ARTICLES.find(function (item) {
-      return item.id === articleId;
-    });
-    if (!article) return;
-
-    lastFocusedElement = document.activeElement;
-    state.openArticleId = article.id;
-
-    modalCategory.textContent = article.category;
-    modalImage.src = article.image;
-    modalImage.alt = article.category + " illustration";
-    modalTitle.textContent = article.title;
-    modalMeta.textContent = article.readTime + " \u00B7 " + article.author;
-
-    modalBody.innerHTML = "";
-    article.paragraphs.forEach(function (text) {
-      const p = document.createElement("p");
-      p.textContent = text;
-      modalBody.appendChild(p);
-    });
-
-    syncModalStarButton(article.id);
-    articleModal.hidden = false;
-    document.body.style.overflow = "hidden";
-    modalCloseBtn.focus();
-  }
-
-  function closeArticleModal() {
-    if (articleModal.hidden) return;
-    articleModal.hidden = true;
-    state.openArticleId = null;
-    document.body.style.overflow = "";
-    if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
-      lastFocusedElement.focus();
-    }
-  }
-
-  // =========================================================================
-  // Mobile Navigation & Toast Helpers
+  // Shared Mobile Navigation & Toast Helpers
   // =========================================================================
   function toggleMobileMenu() {
+    if (!primaryNav || !mobileMenuBtn) return;
     const isOpen = primaryNav.classList.toggle("is-open");
     mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
   }
 
   function closeMobileMenu() {
+    if (!primaryNav || !mobileMenuBtn) return;
     primaryNav.classList.remove("is-open");
     mobileMenuBtn.setAttribute("aria-expanded", "false");
   }
 
   function showToast(message) {
+    if (!toastNotice) return;
     toastNotice.textContent = message;
     toastNotice.hidden = false;
     window.clearTimeout(toastTimer);
@@ -594,13 +284,342 @@
     }, 2600);
   }
 
-  // =========================================================================
-  // Event Wiring
-  // =========================================================================
-  function bindEvents() {
-    mobileMenuBtn.addEventListener("click", toggleMobileMenu);
+  function bindSharedEvents() {
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener("click", toggleMobileMenu);
+    }
 
-    // Category pill filter clicks
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        closeMobileMenu();
+      }
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth >= 768) {
+        closeMobileMenu();
+      }
+    });
+
+    // Graceful feedback for upcoming multi-page links (delegated so dynamic buttons work too)
+    document.addEventListener("click", function (event) {
+      const link = event.target.closest("[data-upcoming]");
+      if (!link) return;
+      event.preventDefault();
+      closeMobileMenu();
+      const label = link.getAttribute("data-upcoming");
+      showToast(label + " page is coming in the next milestone.");
+    });
+  }
+
+  // =========================================================================
+  // Page 1 — Health Articles Initialization
+  // =========================================================================
+  function initPage1() {
+    const categoryPills = document.getElementById("categoryPills");
+    const articleSearch = document.getElementById("articleSearch");
+    const savedDropdownBtn = document.getElementById("savedDropdownBtn");
+    const savedCountEl = document.getElementById("savedCount");
+    const savedPopover = document.getElementById("savedPopover");
+    const savedPopoverBody = document.getElementById("savedPopoverBody");
+    const articlesGrid = document.getElementById("articlesGrid");
+    const emptyState = document.getElementById("emptyState");
+    const clearFilterBtn = document.getElementById("clearFilterBtn");
+    const paginationNav = document.getElementById("paginationNav");
+    const prevPageBtn = document.getElementById("prevPageBtn");
+    const nextPageBtn = document.getElementById("nextPageBtn");
+    const pageIndicator = document.getElementById("pageIndicator");
+
+    const articleModal = document.getElementById("articleModal");
+    const modalCategory = document.getElementById("modalCategory");
+    const modalStarBtn = document.getElementById("modalStarBtn");
+    const modalCloseBtn = document.getElementById("modalCloseBtn");
+    const modalDoneBtn = document.getElementById("modalDoneBtn");
+    const modalImage = document.getElementById("modalImage");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalMeta = document.getElementById("modalMeta");
+    const modalBody = document.getElementById("modalBody");
+
+    if (!articlesGrid) return;
+
+    const state = {
+      activeCategory: "All",
+      searchQuery: "",
+      currentPage: 1,
+      savedIds: loadSavedIds(),
+      openArticleId: null
+    };
+
+    let lastFocusedElement = null;
+
+    function loadSavedIds() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_err) {
+        return [];
+      }
+    }
+
+    function persistSavedIds() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.savedIds));
+      } catch (_err) {
+        // Ignore storage quota / privacy mode errors gracefully
+      }
+    }
+
+    function isSaved(articleId) {
+      return state.savedIds.includes(articleId);
+    }
+
+    function toggleSaved(articleId) {
+      if (isSaved(articleId)) {
+        state.savedIds = state.savedIds.filter(function (id) {
+          return id !== articleId;
+        });
+      } else {
+        state.savedIds.push(articleId);
+      }
+      persistSavedIds();
+      updateSavedUI();
+      renderArticles();
+      if (state.openArticleId === articleId) {
+        syncModalStarButton(articleId);
+      }
+    }
+
+    function getFilteredArticles() {
+      const query = state.searchQuery.trim().toLowerCase();
+      return ARTICLES.filter(function (article) {
+        const matchesCategory =
+          state.activeCategory === "All" || article.category === state.activeCategory;
+        if (!matchesCategory) return false;
+        if (!query) return true;
+
+        const searchable = [
+          article.title,
+          article.category,
+          article.author,
+          article.paragraphs.join(" ")
+        ]
+          .join(" ")
+          .toLowerCase();
+
+        return searchable.includes(query);
+      });
+    }
+
+    function renderArticles() {
+      const filtered = getFilteredArticles();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / CARDS_PER_PAGE));
+
+      if (state.currentPage > totalPages) {
+        state.currentPage = totalPages;
+      }
+
+      if (filtered.length === 0) {
+        articlesGrid.innerHTML = "";
+        articlesGrid.hidden = true;
+        emptyState.hidden = false;
+        paginationNav.hidden = true;
+        return;
+      }
+
+      articlesGrid.hidden = false;
+      emptyState.hidden = true;
+      paginationNav.hidden = false;
+
+      const startIndex = (state.currentPage - 1) * CARDS_PER_PAGE;
+      const pageItems = filtered.slice(startIndex, startIndex + CARDS_PER_PAGE);
+
+      const fragment = document.createDocumentFragment();
+      pageItems.forEach(function (article) {
+        fragment.appendChild(createArticleCard(article));
+      });
+
+      articlesGrid.innerHTML = "";
+      articlesGrid.appendChild(fragment);
+
+      pageIndicator.textContent = "Page " + state.currentPage + " of " + totalPages;
+      prevPageBtn.disabled = state.currentPage <= 1;
+      nextPageBtn.disabled = state.currentPage >= totalPages;
+    }
+
+    function createArticleCard(article) {
+      const saved = isSaved(article.id);
+      const card = document.createElement("article");
+      card.className = "article-card";
+
+      const photoWrap = document.createElement("div");
+      photoWrap.className = "article-photo";
+
+      const img = document.createElement("img");
+      img.src = article.image;
+      img.alt = article.category + " illustration";
+      img.loading = "lazy";
+
+      const starBtn = document.createElement("button");
+      starBtn.type = "button";
+      starBtn.className = "star-btn" + (saved ? " is-saved" : "");
+      starBtn.setAttribute("aria-pressed", String(saved));
+      starBtn.setAttribute(
+        "aria-label",
+        (saved ? "Remove " : "Save ") + article.title + (saved ? " from saved" : " for later")
+      );
+      starBtn.innerHTML = saved ? "&#9733;" : "&#9734;";
+      starBtn.addEventListener("click", function () {
+        toggleSaved(article.id);
+      });
+
+      photoWrap.appendChild(img);
+      photoWrap.appendChild(starBtn);
+
+      const body = document.createElement("div");
+      body.className = "article-content";
+
+      const badge = document.createElement("span");
+      badge.className = "category-badge";
+      badge.textContent = article.category;
+
+      const title = document.createElement("h2");
+      title.className = "article-title";
+      title.textContent = article.title;
+
+      const meta = document.createElement("p");
+      meta.className = "article-meta";
+      meta.textContent = article.readTime + " \u00B7 " + article.author;
+
+      const readMoreBtn = document.createElement("button");
+      readMoreBtn.type = "button";
+      readMoreBtn.className = "btn btn-outline-blue read-more-btn";
+      readMoreBtn.textContent = "Read More";
+      readMoreBtn.addEventListener("click", function () {
+        openArticleModal(article.id);
+      });
+
+      body.appendChild(badge);
+      body.appendChild(title);
+      body.appendChild(meta);
+      body.appendChild(readMoreBtn);
+
+      card.appendChild(photoWrap);
+      card.appendChild(body);
+      return card;
+    }
+
+    function updateSavedUI() {
+      const validSaved = ARTICLES.filter(function (article) {
+        return isSaved(article.id);
+      });
+
+      savedCountEl.textContent = String(validSaved.length);
+
+      if (validSaved.length === 0) {
+        savedPopoverBody.innerHTML =
+          '<p class="saved-popover-empty">No saved articles yet.</p>';
+        return;
+      }
+
+      const list = document.createElement("ul");
+      list.className = "saved-list";
+
+      validSaved.forEach(function (article) {
+        const li = document.createElement("li");
+        li.className = "saved-item";
+
+        const openBtn = document.createElement("button");
+        openBtn.type = "button";
+        openBtn.className = "saved-item-open";
+        openBtn.textContent = article.title;
+        openBtn.addEventListener("click", function () {
+          closeSavedPopover();
+          openArticleModal(article.id);
+        });
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "saved-item-remove";
+        removeBtn.setAttribute("aria-label", "Remove " + article.title);
+        removeBtn.innerHTML = "&times;";
+        removeBtn.addEventListener("click", function (event) {
+          event.stopPropagation();
+          toggleSaved(article.id);
+        });
+
+        li.appendChild(openBtn);
+        li.appendChild(removeBtn);
+        list.appendChild(li);
+      });
+
+      savedPopoverBody.innerHTML = "";
+      savedPopoverBody.appendChild(list);
+    }
+
+    function toggleSavedPopover() {
+      const isOpen = !savedPopover.hidden;
+      savedPopover.hidden = isOpen;
+      savedDropdownBtn.setAttribute("aria-expanded", String(!isOpen));
+    }
+
+    function closeSavedPopover() {
+      if (!savedPopover.hidden) {
+        savedPopover.hidden = true;
+        savedDropdownBtn.setAttribute("aria-expanded", "false");
+      }
+    }
+
+    function syncModalStarButton(articleId) {
+      const saved = isSaved(articleId);
+      modalStarBtn.className = "star-btn" + (saved ? " is-saved" : "");
+      modalStarBtn.setAttribute("aria-pressed", String(saved));
+      modalStarBtn.setAttribute(
+        "aria-label",
+        saved ? "Remove from saved articles" : "Save article for later"
+      );
+      modalStarBtn.innerHTML = saved ? "&#9733;" : "&#9734;";
+    }
+
+    function openArticleModal(articleId) {
+      const article = ARTICLES.find(function (item) {
+        return item.id === articleId;
+      });
+      if (!article) return;
+
+      lastFocusedElement = document.activeElement;
+      state.openArticleId = article.id;
+
+      modalCategory.textContent = article.category;
+      modalImage.src = article.image;
+      modalImage.alt = article.category + " illustration";
+      modalTitle.textContent = article.title;
+      modalMeta.textContent = article.readTime + " \u00B7 " + article.author;
+
+      modalBody.innerHTML = "";
+      article.paragraphs.forEach(function (text) {
+        const p = document.createElement("p");
+        p.textContent = text;
+        modalBody.appendChild(p);
+      });
+
+      syncModalStarButton(article.id);
+      articleModal.hidden = false;
+      document.body.style.overflow = "hidden";
+      modalCloseBtn.focus();
+    }
+
+    function closeArticleModal() {
+      if (articleModal.hidden) return;
+      articleModal.hidden = true;
+      state.openArticleId = null;
+      document.body.style.overflow = "";
+      if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+        lastFocusedElement.focus();
+      }
+    }
+
     categoryPills.addEventListener("click", function (event) {
       const btn = event.target.closest(".pill-btn");
       if (!btn) return;
@@ -620,14 +639,12 @@
       renderArticles();
     });
 
-    // Live search input
     articleSearch.addEventListener("input", function (event) {
       state.searchQuery = event.target.value;
       state.currentPage = 1;
       renderArticles();
     });
 
-    // Clear filter action from empty state
     clearFilterBtn.addEventListener("click", function () {
       state.activeCategory = "All";
       state.searchQuery = "";
@@ -643,7 +660,6 @@
       renderArticles();
     });
 
-    // Pagination buttons
     prevPageBtn.addEventListener("click", function () {
       if (state.currentPage > 1) {
         state.currentPage -= 1;
@@ -659,7 +675,6 @@
       }
     });
 
-    // Saved popover toggle & outside-click dismiss
     savedDropdownBtn.addEventListener("click", function (event) {
       event.stopPropagation();
       toggleSavedPopover();
@@ -671,7 +686,6 @@
       }
     });
 
-    // Modal interactions
     modalStarBtn.addEventListener("click", function () {
       if (state.openArticleId) {
         toggleSaved(state.openArticleId);
@@ -687,35 +701,651 @@
       }
     });
 
-    // Global Escape handler
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape") {
         closeArticleModal();
         closeSavedPopover();
-        closeMobileMenu();
       }
     });
 
-    // Close mobile menu when resizing to desktop width
-    window.addEventListener("resize", function () {
-      if (window.innerWidth >= 768) {
-        closeMobileMenu();
-      }
-    });
-
-    // Graceful feedback for upcoming multi-page links
-    document.querySelectorAll("[data-upcoming]").forEach(function (link) {
-      link.addEventListener("click", function (event) {
-        event.preventDefault();
-        closeMobileMenu();
-        const label = link.getAttribute("data-upcoming");
-        showToast(label + " page is coming in the next milestone.");
-      });
-    });
+    updateSavedUI();
+    renderArticles();
   }
 
-  // Initialize Page 1
-  bindEvents();
-  updateSavedUI();
-  renderArticles();
+  // =========================================================================
+  // Page 2 — Health Packages, Compare Table & BMI Calculator
+  // =========================================================================
+  const PACKAGES = [
+    {
+      id: "basic",
+      name: "Basic Checkup",
+      shortName: "Basic",
+      priceLabel: "Rs. 3,500",
+      popular: false,
+      features: ["CBC and sugar test", "Blood pressure", "General consult"],
+      compare: {
+        bloodTests: "5",
+        ecg: false,
+        price: "Rs. 3,500"
+      }
+    },
+    {
+      id: "executive",
+      name: "Executive Checkup",
+      shortName: "Executive",
+      priceLabel: "Rs. 9,500",
+      popular: true,
+      features: ["20 blood tests", "ECG and chest X-ray", "Cardiologist consult"],
+      compare: {
+        bloodTests: "20",
+        ecg: true,
+        price: "Rs. 9,500"
+      }
+    },
+    {
+      id: "full-body",
+      name: "Full Body Plan",
+      shortName: "Full Body",
+      priceLabel: "Rs. 14,000",
+      popular: false,
+      features: ["40 blood tests", "Dermatology review", "Bone density scan"],
+      compare: {
+        bloodTests: "40",
+        ecg: true,
+        price: "Rs. 14,000"
+      }
+    }
+  ];
+
+  function initPage2() {
+    const packagesGrid = document.getElementById("packagesGrid");
+    if (!packagesGrid) return;
+
+    const selectionBar = document.getElementById("selectionBar");
+    const selectionStatus = document.getElementById("selectionStatus");
+    const selectionActions = document.getElementById("selectionActions");
+    const compareCountEl = document.getElementById("compareCount");
+    const compareTableWrap = document.getElementById("compareTableWrap");
+    const compareTableHead = document.getElementById("compareTableHead");
+    const compareTableBody = document.getElementById("compareTableBody");
+    const compareHint = document.getElementById("compareHint");
+
+    const bmiForm = document.getElementById("bmiForm");
+    const heightFieldBox = document.getElementById("heightFieldBox");
+    const weightFieldBox = document.getElementById("weightFieldBox");
+    const bmiHeightInput = document.getElementById("bmiHeight");
+    const bmiWeightInput = document.getElementById("bmiWeight");
+    const heightError = document.getElementById("heightError");
+    const weightError = document.getElementById("weightError");
+    const bmiResult = document.getElementById("bmiResult");
+
+    const savedId = loadSavedPackageId();
+
+    const state = {
+      selectedId: savedId,
+      isSaved: Boolean(savedId),
+      hasError: false,
+      compareIds: []
+    };
+
+    function loadSavedPackageId() {
+      try {
+        const stored = localStorage.getItem(PACKAGE_STORAGE_KEY);
+        if (!stored) return null;
+        return PACKAGES.some(function (pkg) { return pkg.id === stored; }) ? stored : null;
+      } catch (_err) {
+        return null;
+      }
+    }
+
+    function persistSavedPackageId(id) {
+      try {
+        if (id) {
+          localStorage.setItem(PACKAGE_STORAGE_KEY, id);
+        } else {
+          localStorage.removeItem(PACKAGE_STORAGE_KEY);
+        }
+      } catch (_err) {
+        // Ignore storage errors gracefully
+      }
+    }
+
+    function getPackageById(id) {
+      return PACKAGES.find(function (pkg) { return pkg.id === id; }) || null;
+    }
+
+    function selectPackage(packageId) {
+      state.selectedId = packageId;
+      state.isSaved = false;
+      state.hasError = false;
+      renderPackages();
+      renderSelectionBar();
+    }
+
+    function toggleCompare(packageId, checked) {
+      if (checked && !state.compareIds.includes(packageId)) {
+        state.compareIds.push(packageId);
+      } else if (!checked) {
+        state.compareIds = state.compareIds.filter(function (id) { return id !== packageId; });
+      }
+      renderCompareSection();
+    }
+
+    function renderPackages() {
+      const fragment = document.createDocumentFragment();
+
+      PACKAGES.forEach(function (pkg) {
+        const isSelected = state.selectedId === pkg.id;
+        const card = document.createElement("article");
+        card.className = "package-card" +
+          (isSelected ? " is-selected" : "") +
+          (state.hasError ? " is-error" : "");
+        card.setAttribute("data-package-id", pkg.id);
+
+        if (pkg.popular) {
+          const badge = document.createElement("span");
+          badge.className = "popular-badge";
+          badge.textContent = "Most Popular";
+          card.appendChild(badge);
+        }
+
+        const title = document.createElement("h2");
+        title.className = "package-name";
+        title.textContent = pkg.name;
+
+        const price = document.createElement("p");
+        price.className = "package-price";
+        price.textContent = pkg.priceLabel;
+
+        const featureList = document.createElement("ul");
+        featureList.className = "package-features";
+        pkg.features.forEach(function (item) {
+          const li = document.createElement("li");
+          li.textContent = item;
+          featureList.appendChild(li);
+        });
+
+        const selectBtn = document.createElement("button");
+        selectBtn.type = "button";
+        selectBtn.className = "btn btn-primary package-select-btn";
+        selectBtn.setAttribute("aria-pressed", String(isSelected));
+        selectBtn.textContent = isSelected ? "Selected \u2713" : "Select Package";
+        selectBtn.addEventListener("click", function () {
+          selectPackage(pkg.id);
+        });
+
+        const compareLabel = document.createElement("label");
+        compareLabel.className = "compare-check";
+
+        const compareInput = document.createElement("input");
+        compareInput.type = "checkbox";
+        compareInput.checked = state.compareIds.includes(pkg.id);
+        compareInput.addEventListener("change", function (event) {
+          toggleCompare(pkg.id, event.target.checked);
+        });
+
+        const compareText = document.createElement("span");
+        compareText.textContent = "Compare";
+
+        compareLabel.appendChild(compareInput);
+        compareLabel.appendChild(compareText);
+
+        card.appendChild(title);
+        card.appendChild(price);
+        card.appendChild(featureList);
+        card.appendChild(selectBtn);
+        card.appendChild(compareLabel);
+        fragment.appendChild(card);
+      });
+
+      packagesGrid.innerHTML = "";
+      packagesGrid.appendChild(fragment);
+    }
+
+    function handleConfirmClick() {
+      const selectedPkg = getPackageById(state.selectedId);
+      if (!selectedPkg) {
+        state.hasError = true;
+        state.isSaved = false;
+        renderPackages();
+        renderSelectionBar();
+        return;
+      }
+
+      state.hasError = false;
+      state.isSaved = true;
+      persistSavedPackageId(selectedPkg.id);
+      renderPackages();
+      renderSelectionBar();
+    }
+
+    function handleChangeClick() {
+      state.isSaved = false;
+      state.hasError = false;
+      persistSavedPackageId(null);
+      renderSelectionBar();
+    }
+
+    function renderSelectionBar() {
+      const selectedPkg = getPackageById(state.selectedId);
+      selectionBar.classList.toggle("is-error", state.hasError);
+      selectionBar.classList.toggle("is-saved", state.isSaved && Boolean(selectedPkg));
+
+      selectionStatus.innerHTML = "";
+      selectionActions.innerHTML = "";
+
+      if (state.hasError) {
+        const errMsg = document.createElement("span");
+        errMsg.className = "selection-error-msg";
+        errMsg.textContent = "\u26A0 Select a package before confirming";
+        selectionStatus.appendChild(errMsg);
+      } else if (state.isSaved && selectedPkg) {
+        const savedPill = document.createElement("span");
+        savedPill.className = "saved-banner-pill";
+        savedPill.textContent = "\u2713 " + selectedPkg.name + " saved";
+
+        const summary = document.createElement("span");
+        summary.innerHTML = "Your selection: <strong></strong>";
+        summary.querySelector("strong").textContent =
+          selectedPkg.name + ", " + selectedPkg.priceLabel;
+
+        selectionStatus.appendChild(savedPill);
+        selectionStatus.appendChild(summary);
+      } else if (selectedPkg) {
+        const summary = document.createElement("span");
+        summary.innerHTML = "Your selection: <strong></strong>";
+        summary.querySelector("strong").textContent =
+          selectedPkg.name + ", " + selectedPkg.priceLabel;
+        selectionStatus.appendChild(summary);
+      } else {
+        const placeholder = document.createElement("span");
+        placeholder.className = "selection-placeholder";
+        placeholder.textContent = "No package selected yet";
+        selectionStatus.appendChild(placeholder);
+      }
+
+      if (state.isSaved && selectedPkg) {
+        const savedStatus = document.createElement("span");
+        savedStatus.className = "saved-banner-pill";
+        savedStatus.textContent = "Saved \u2713";
+
+        const bookBtn = document.createElement("a");
+        bookBtn.href = "#book-appointment";
+        bookBtn.className = "btn btn-primary";
+        bookBtn.setAttribute("data-upcoming", "Book Appointment");
+        bookBtn.textContent = "Book a Slot \u2192";
+
+        const changeBtn = document.createElement("button");
+        changeBtn.type = "button";
+        changeBtn.className = "btn-link-muted";
+        changeBtn.textContent = "Change";
+        changeBtn.addEventListener("click", handleChangeClick);
+
+        selectionActions.appendChild(savedStatus);
+        selectionActions.appendChild(bookBtn);
+        selectionActions.appendChild(changeBtn);
+      } else {
+        const confirmBtn = document.createElement("button");
+        confirmBtn.type = "button";
+        confirmBtn.id = "confirmPackageBtn";
+        confirmBtn.className = "btn btn-primary";
+        confirmBtn.textContent = "Confirm Package";
+        confirmBtn.addEventListener("click", handleConfirmClick);
+        selectionActions.appendChild(confirmBtn);
+      }
+    }
+
+    function renderCompareSection() {
+      const selectedPackages = PACKAGES.filter(function (pkg) {
+        return state.compareIds.includes(pkg.id);
+      });
+
+      compareCountEl.textContent = String(selectedPackages.length);
+
+      if (selectedPackages.length < 2) {
+        compareTableWrap.hidden = true;
+        compareHint.hidden = false;
+        compareTableHead.innerHTML = "";
+        compareTableBody.innerHTML = "";
+        return;
+      }
+
+      compareTableWrap.hidden = false;
+      compareHint.hidden = true;
+
+      compareTableHead.innerHTML = "";
+      const featureTh = document.createElement("th");
+      featureTh.scope = "col";
+      featureTh.textContent = "Feature";
+      compareTableHead.appendChild(featureTh);
+
+      selectedPackages.forEach(function (pkg) {
+        const th = document.createElement("th");
+        th.scope = "col";
+        th.textContent = pkg.shortName;
+        compareTableHead.appendChild(th);
+      });
+
+      const rows = [
+        {
+          label: "Blood tests",
+          value: function (pkg) { return pkg.compare.bloodTests; }
+        },
+        {
+          label: "ECG",
+          value: function (pkg) { return pkg.compare.ecg ? "\u2713" : "\u00D7"; }
+        },
+        {
+          label: "Price",
+          value: function (pkg) { return pkg.compare.price; }
+        }
+      ];
+
+      compareTableBody.innerHTML = "";
+      rows.forEach(function (row) {
+        const tr = document.createElement("tr");
+        const labelTd = document.createElement("td");
+        labelTd.textContent = row.label;
+        tr.appendChild(labelTd);
+
+        selectedPackages.forEach(function (pkg) {
+          const td = document.createElement("td");
+          td.textContent = row.value(pkg);
+          tr.appendChild(td);
+        });
+
+        compareTableBody.appendChild(tr);
+      });
+    }
+
+    function clearFieldError(box, errorEl) {
+      box.classList.remove("is-invalid");
+      errorEl.hidden = true;
+    }
+
+    function getBmiCategory(bmi) {
+      if (bmi < 18.5) {
+        return { label: "Underweight", packageId: "basic", packageLabel: "Basic" };
+      }
+      if (bmi < 25) {
+        return { label: "Normal", packageId: "basic", packageLabel: "Basic" };
+      }
+      if (bmi < 30) {
+        return { label: "Overweight", packageId: "executive", packageLabel: "Executive" };
+      }
+      return { label: "Obese", packageId: "full-body", packageLabel: "Full Body" };
+    }
+
+    heightFieldBox.addEventListener("click", function () {
+      bmiHeightInput.focus();
+    });
+
+    weightFieldBox.addEventListener("click", function () {
+      bmiWeightInput.focus();
+    });
+
+    bmiHeightInput.addEventListener("input", function () {
+      clearFieldError(heightFieldBox, heightError);
+    });
+
+    bmiWeightInput.addEventListener("input", function () {
+      clearFieldError(weightFieldBox, weightError);
+    });
+
+    bmiForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const heightVal = Number(bmiHeightInput.value);
+      const weightVal = Number(bmiWeightInput.value);
+      const heightValid =
+        bmiHeightInput.value.trim() !== "" &&
+        Number.isFinite(heightVal) &&
+        heightVal >= 50 &&
+        heightVal <= 250;
+      const weightValid =
+        bmiWeightInput.value.trim() !== "" &&
+        Number.isFinite(weightVal) &&
+        weightVal >= 20 &&
+        weightVal <= 300;
+
+      heightFieldBox.classList.toggle("is-invalid", !heightValid);
+      heightError.hidden = heightValid;
+
+      weightFieldBox.classList.toggle("is-invalid", !weightValid);
+      weightError.hidden = weightValid;
+
+      if (!heightValid || !weightValid) {
+        bmiResult.textContent = "";
+        return;
+      }
+
+      const heightMeters = heightVal / 100;
+      const bmi = weightVal / (heightMeters * heightMeters);
+      const rounded = bmi.toFixed(1);
+      const category = getBmiCategory(bmi);
+
+      bmiResult.innerHTML = "";
+      const summary = document.createElement("strong");
+      summary.textContent = "BMI " + rounded + ", " + category.label;
+
+      const sep = document.createTextNode(" \u00B7 ");
+
+      const recommendBtn = document.createElement("button");
+      recommendBtn.type = "button";
+      recommendBtn.className = "bmi-recommend-btn";
+      recommendBtn.textContent = "try " + category.packageLabel;
+      recommendBtn.addEventListener("click", function () {
+        selectPackage(category.packageId);
+        packagesGrid.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      bmiResult.appendChild(summary);
+      bmiResult.appendChild(sep);
+      bmiResult.appendChild(recommendBtn);
+    });
+
+    renderPackages();
+    renderSelectionBar();
+    renderCompareSection();
+  }
+
+  // =========================================================================
+  // Page 3 — FAQ Accordion & Feedback Form
+  // =========================================================================
+  const FAQS = [
+    {
+      id: "book-appointment",
+      question: "How do I book an appointment?",
+      answer:
+        "Choose Book Appointment in the top menu or press Book Now, pick your preferred doctor and time slot, and confirm your visit in just a few clicks."
+    },
+    {
+      id: "cancel-reschedule",
+      question: "Can I cancel or reschedule a booking?",
+      answer:
+        "Yes. Go to My Account, then My Appointments, and press Reschedule or Cancel at least 12 hours before your slot."
+    },
+    {
+      id: "what-to-bring",
+      question: "What should I bring to my visit?",
+      answer:
+        "Please bring a valid photo ID, any recent lab reports or current prescriptions, and your health insurance card if you are claiming coverage."
+    },
+    {
+      id: "online-consultations",
+      question: "Do you offer online consultations?",
+      answer:
+        "Yes. Video consultations are available with General Practitioners and selected specialists Monday to Saturday from 10am to 6pm."
+    },
+    {
+      id: "lab-reports-time",
+      question: "How long do lab reports take?",
+      answer:
+        "Routine blood and sugar tests are typically ready within 6 to 12 hours, while specialized panels take 24 to 48 hours and appear in My Account."
+    }
+  ];
+
+  function initPage3() {
+    const faqList = document.getElementById("faqList");
+    if (!faqList) return;
+
+    const faqSearch = document.getElementById("faqSearch");
+    const faqEmpty = document.getElementById("faqEmpty");
+
+    const feedbackForm = document.getElementById("feedbackForm");
+    const feedbackName = document.getElementById("feedbackName");
+    const feedbackEmail = document.getElementById("feedbackEmail");
+    const feedbackMessage = document.getElementById("feedbackMessage");
+    const feedbackNameError = document.getElementById("feedbackNameError");
+    const feedbackEmailError = document.getElementById("feedbackEmailError");
+    const feedbackMessageError = document.getElementById("feedbackMessageError");
+    const feedbackStatus = document.getElementById("feedbackStatus");
+
+    const state = {
+      searchQuery: "",
+      openId: "cancel-reschedule"
+    };
+
+    function getFilteredFaqs() {
+      const query = state.searchQuery.trim().toLowerCase();
+      if (!query) return FAQS;
+      return FAQS.filter(function (item) {
+        return (
+          item.question.toLowerCase().includes(query) ||
+          item.answer.toLowerCase().includes(query)
+        );
+      });
+    }
+
+    function toggleFaq(id) {
+      state.openId = state.openId === id ? null : id;
+      renderFaqs();
+    }
+
+    function renderFaqs() {
+      const filtered = getFilteredFaqs();
+
+      if (filtered.length === 0) {
+        faqList.innerHTML = "";
+        faqList.hidden = true;
+        faqEmpty.hidden = false;
+        return;
+      }
+
+      faqList.hidden = false;
+      faqEmpty.hidden = true;
+
+      if (
+        state.openId &&
+        !filtered.some(function (item) { return item.id === state.openId; })
+      ) {
+        state.openId = null;
+      }
+
+      const fragment = document.createDocumentFragment();
+
+      filtered.forEach(function (item) {
+        const isOpen = state.openId === item.id;
+        const wrapper = document.createElement("div");
+        wrapper.className = "faq-item" + (isOpen ? " is-open" : "");
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "faq-question-btn";
+        btn.setAttribute("aria-expanded", String(isOpen));
+        btn.setAttribute("aria-controls", "faq-answer-" + item.id);
+
+        const qText = document.createElement("span");
+        qText.textContent = item.question;
+
+        const icon = document.createElement("span");
+        icon.className = "faq-icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = isOpen ? "\u2212" : "+";
+
+        btn.appendChild(qText);
+        btn.appendChild(icon);
+        btn.addEventListener("click", function () {
+          toggleFaq(item.id);
+        });
+
+        const panel = document.createElement("div");
+        panel.id = "faq-answer-" + item.id;
+        panel.className = "faq-answer-panel";
+        panel.setAttribute("aria-hidden", String(!isOpen));
+
+        const inner = document.createElement("div");
+        inner.className = "faq-answer-inner";
+
+        const answer = document.createElement("p");
+        answer.className = "faq-answer-text";
+        answer.textContent = item.answer;
+
+        inner.appendChild(answer);
+        panel.appendChild(inner);
+
+        wrapper.appendChild(btn);
+        wrapper.appendChild(panel);
+        fragment.appendChild(wrapper);
+      });
+
+      faqList.innerHTML = "";
+      faqList.appendChild(fragment);
+    }
+
+    faqSearch.addEventListener("input", function (event) {
+      state.searchQuery = event.target.value;
+      renderFaqs();
+    });
+
+    function setFieldValidity(inputEl, errorEl, isValid) {
+      inputEl.classList.toggle("is-invalid", !isValid);
+      errorEl.hidden = isValid;
+    }
+
+    [
+      [feedbackName, feedbackNameError],
+      [feedbackEmail, feedbackEmailError],
+      [feedbackMessage, feedbackMessageError]
+    ].forEach(function (pair) {
+      pair[0].addEventListener("input", function () {
+        setFieldValidity(pair[0], pair[1], true);
+        if (feedbackStatus.textContent) {
+          feedbackStatus.textContent = "";
+        }
+      });
+    });
+
+    feedbackForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const nameVal = feedbackName.value.trim();
+      const emailVal = feedbackEmail.value.trim();
+      const messageVal = feedbackMessage.value.trim();
+
+      const nameValid = nameVal.length > 0;
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+      const messageValid = messageVal.length > 0;
+
+      setFieldValidity(feedbackName, feedbackNameError, nameValid);
+      setFieldValidity(feedbackEmail, feedbackEmailError, emailValid);
+      setFieldValidity(feedbackMessage, feedbackMessageError, messageValid);
+
+      if (!nameValid || !emailValid || !messageValid) {
+        feedbackStatus.textContent = "";
+        return;
+      }
+
+      feedbackForm.reset();
+      feedbackStatus.textContent = "Thank you for your feedback!";
+    });
+
+    renderFaqs();
+  }
+
+  // Initialize shared behavior and page-specific features
+  bindSharedEvents();
+  initPage1();
+  initPage2();
+  initPage3();
 })();
