@@ -7,17 +7,22 @@ var HOME_NAV_LINKS = [
   { label: "Home", href: "index.html", active: true },
   { label: "About Clinic", href: "pages/about.html", active: false },
   { label: "Contact & Location", href: "pages/location.html", active: false },
-  { label: "Doctors", href: "pages/about.html#team", active: false },
-  { label: "Book Appointment", href: "index.html#quick-booking", active: false },
-  { label: "My Account", href: "#my-account", active: false, moduleName: "My Account" },
-  { label: "Health Hub", href: "#health-hub", active: false, moduleName: "Health Hub" }
+  { label: "Doctors", href: "pages/doctors.html", active: false },
+  { label: "Book Appointment", href: "pages/book-appointment.html", active: false },
+  { label: "My Account", href: "login.html", active: false },
+  { label: "Health Hub", href: "pages/health-hub.html", active: false },
+  { label: "Services & Fees", href: "pages/services-fees.html", active: false }
 ];
 
 var HOME_FOOTER_LINKS = [
   { label: "Home", href: "index.html" },
   { label: "About Clinic", href: "pages/about.html" },
   { label: "Contact & Location", href: "pages/location.html" },
-  { label: "Book Appointment", href: "index.html#quick-booking" }
+  { label: "Doctors", href: "pages/doctors.html" },
+  { label: "Book Appointment", href: "pages/book-appointment.html" },
+  { label: "My Account", href: "login.html" },
+  { label: "Health Hub", href: "pages/health-hub.html" },
+  { label: "Services & Fees", href: "pages/services-fees.html" }
 ];
 
 var SPECIALTIES_DATA = [
@@ -134,4 +139,5 @@ var TESTIMONIALS_DATA = [
     quote: "Dr. Sara made my son feel completely comfortable. Best clinic experience in Health City."
   }
 ];
+
 
