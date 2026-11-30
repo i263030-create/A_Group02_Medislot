@@ -161,8 +161,10 @@ p {
 }
 
 .brand-icon {
-  width: 40px;
   height: 40px;
+  width: auto;
+  max-width: 120px;
+  object-fit: contain;
   flex-shrink: 0;
 }
 
