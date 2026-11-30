@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 64" fill="none" aria-hidden="true">
+  <rect width="140" height="64" rx="8" fill="#f2f6fc"/>
+  <path d="M34 17l13 5v10c0 8.5-5.6 15.6-13 18-7.4-2.4-13-9.5-13-18V22l13-5z" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M29 33l3.5 3.5L39.5 29" stroke="#143d8d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="56" y="30" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#162b4d">EFU</text>
+  <text x="56" y="43" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#516079">LIFE CARE</text>
+</svg>
