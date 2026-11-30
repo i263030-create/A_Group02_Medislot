@@ -1,0 +1,154 @@
+/* =========================================================
+   MediSlot Login / Sign Up Stylesheet (css/login.css)
+   Navy Blue & White theme paired with Bootstrap 5
+   ========================================================= */
+
+:root {
+  --navy-dark: #0b2545;
+  --navy-main: #13315c;
+  --navy-hover: #091d36;
+  --navy-light: #eef4fb;
+  --error-red: #b91c1c;
+  --error-bg: #fef2f2;
+  --error-border: #fca5a5;
+  --success-green: #15803d;
+  --success-bg: #f0fdf4;
+  --success-border: #86efac;
+}
+
+/* Center the auth card nicely inside <main> */
+.auth-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Main Login / Sign Up Card */
+.auth-card {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-top: 5px solid var(--navy-dark);
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 24px rgba(11, 37, 69, 0.1);
+}
+
+.auth-title {
+  color: var(--navy-dark);
+}
+
+/* Navy Blue Primary Button */
+.btn-navy {
+  background-color: var(--navy-dark);
+  border-color: var(--navy-dark);
+  color: #ffffff;
+}
+
+.btn-navy:hover,
+.btn-navy:active {
+  background-color: var(--navy-hover);
+  border-color: var(--navy-hover);
+  color: #ffffff;
+}
+
+/* Navy Blue Outline Button */
+.btn-outline-navy {
+  color: var(--navy-dark);
+  border-color: var(--navy-dark);
+  background-color: #ffffff;
+}
+
+.btn-outline-navy:hover,
+.btn-outline-navy:active {
+  background-color: var(--navy-dark);
+  border-color: var(--navy-dark);
+  color: #ffffff;
+}
+
+/* Links inside the card */
+.auth-link {
+  color: var(--navy-main);
+  text-decoration: underline;
+}
+
+.auth-link:hover {
+  color: var(--navy-hover);
+}
+
+/* Eye icon button inside password input-group */
+.password-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-color: #ced4da;
+  color: var(--navy-dark);
+  background-color: #f8fafc;
+}
+
+.password-toggle-btn:hover {
+  background-color: var(--navy-light);
+  color: var(--navy-dark);
+  border-color: var(--navy-main);
+}
+
+/* Visible keyboard focus outlines for accessibility */
+.auth-card a:focus-visible,
+.auth-card button:focus-visible,
+.auth-card input:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* Red field-level error text */
+.field-error {
+  color: var(--error-red);
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-top: 0.25rem;
+  min-height: 1.1rem;
+}
+
+/* Highlight invalid fields in red */
+.auth-card .form-control.is-invalid {
+  border-color: var(--error-red);
+  background-color: #fffafa;
+}
+
+/* Highlight valid filled fields cleanly */
+.auth-card .form-control.is-valid {
+  border-color: var(--success-green);
+}
+
+/* Red form-level error box (e.g., Password mismatch or wrong login) */
+.form-error-box {
+  background-color: var(--error-bg);
+  color: var(--error-red);
+  border: 1px solid var(--error-border);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Green Success Box shown for 2 seconds after Sign Up */
+.success-box {
+  background-color: var(--success-bg);
+  color: var(--success-green);
+  border: 2px solid var(--success-border);
+  border-radius: 0.75rem;
+}
+
+.success-icon-wrap {
+  color: var(--success-green);
+}
+
+/* Mobile spacing adjustments */
+@media (max-width: 576px) {
+  .auth-main {
+    margin-top: 1.5rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .auth-card {
+    padding: 1.5rem !important;
+  }
+}

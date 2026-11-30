@@ -1,0 +1,152 @@
+/* =========================================================
+   MediSlot My Appointments Stylesheet (css/appointments.css)
+   Matches Navy Blue & White theme from css/login.css
+   ========================================================= */
+
+:root {
+  --navy-dark: #0b2545;
+  --navy-main: #13315c;
+  --navy-hover: #091d36;
+  --navy-light: #eef4fb;
+  --error-red: #b91c1c;
+  --error-bg: #fef2f2;
+  --error-border: #fca5a5;
+}
+
+/* Main Appointments Card */
+.appointments-card {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-top: 5px solid var(--navy-dark);
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 24px rgba(11, 37, 69, 0.1);
+}
+
+.appointments-title,
+.section-heading {
+  color: var(--navy-dark);
+}
+
+/* Navy Blue Primary Button */
+.btn-navy {
+  background-color: var(--navy-dark);
+  border-color: var(--navy-dark);
+  color: #ffffff;
+}
+
+.btn-navy:hover,
+.btn-navy:active {
+  background-color: var(--navy-hover);
+  border-color: var(--navy-hover);
+  color: #ffffff;
+}
+
+/* Navy Blue Outline Button */
+.btn-outline-navy {
+  color: var(--navy-dark);
+  border-color: var(--navy-dark);
+  background-color: #ffffff;
+}
+
+.btn-outline-navy:hover,
+.btn-outline-navy:active {
+  background-color: var(--navy-dark);
+  border-color: var(--navy-dark);
+  color: #ffffff;
+}
+
+/* Upcoming Appointment Box */
+.upcoming-box {
+  background-color: var(--navy-light);
+  border: 1px solid #bfdbfe;
+  border-left: 5px solid var(--navy-dark);
+  border-radius: 0.65rem;
+  padding: 1.25rem;
+}
+
+.upcoming-countdown {
+  color: var(--navy-dark);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.upcoming-datetime {
+  color: #475569;
+  font-size: 0.92rem;
+}
+
+/* Previous Appointments List */
+.previous-item {
+  border-color: #dbe3ee;
+  color: #1e293b;
+  padding: 0.85rem 1rem;
+}
+
+/* Empty State Box */
+.empty-state-box {
+  background-color: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 0.65rem;
+  padding: 1.25rem;
+  color: #475569;
+}
+
+/* Modal Navy Header */
+.appointments-modal {
+  border: 1px solid #cbd5e1;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.appointments-modal-header {
+  background-color: var(--navy-dark);
+  color: #ffffff;
+}
+
+/* Red Validation Messages */
+.field-error {
+  color: var(--error-red);
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-top: 0.25rem;
+  min-height: 1.1rem;
+}
+
+.form-control.is-invalid {
+  border-color: var(--error-red);
+  background-color: #fffafa;
+}
+
+.form-error-box {
+  background-color: var(--error-bg);
+  color: var(--error-red);
+  border: 1px solid var(--error-border);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+/* Visible Keyboard Focus Outlines for Accessibility */
+.appointments-card a:focus-visible,
+.appointments-card button:focus-visible,
+.appointments-modal button:focus-visible,
+.appointments-modal input:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 576px) {
+  .appointments-card {
+    padding: 1.25rem !important;
+  }
+
+  .upcoming-actions {
+    width: 100%;
+  }
+
+  .upcoming-actions .btn {
+    flex: 1 1 auto;
+  }
+}

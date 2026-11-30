@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login / Sign Up - MediSlot</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-light ms-navbar" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand" href="../index.html">
+          <img src="../images/medislot-logo.svg" alt="MediSlot student clinic logo" height="44">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+          aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+            <!-- Replace # with teammate's page path when merging into group repository -->
+            <li class="nav-item"><a class="nav-link" href="#">Doctors</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Book Appointment</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle active" href="#" id="myAccountMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                My Account
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="myAccountMenu">
+                <li><a class="dropdown-item active" aria-current="page" href="auth.html">Login / Sign Up</a></li>
+                <li><a class="dropdown-item" href="appointments.html">My Appointments</a></li>
+                <li><a class="dropdown-item" href="profile.html">Profile</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#">Health Hub</a></li>
+          </ul>
+          <a href="appointments.html" class="btn btn-primary fw-semibold">Book Now!</a>
+        </div>
+      </div>
+    </nav>
+    <div class="ms-tagline py-2 text-center px-3">
+      MediSlot: A Student friendly Clinic where you can find a doctor, book a slot and track your visits online
+    </div>
+  </header>
+
+  <main class="container my-5">
+    <!-- 1A. LOGIN VIEW (Matches Prototype Box "1. Login / Sign Up") -->
+    <section id="loginSection" class="row justify-content-center">
+      <div class="col-12 col-md-8 col-lg-5">
+        <div class="ms-card p-4 p-md-5">
+          <h1 class="h3 fw-bold text-center mb-3">Welcome, User!</h1>
+
+          <div id="loginAlert" class="alert d-none" role="alert" aria-live="polite"></div>
+
+          <form id="loginForm" novalidate>
+            <div class="mb-3">
+              <label for="loginEmail" class="form-label fw-semibold">Email</label>
+              <input type="email" class="form-control" id="loginEmail" placeholder="aliya.imran@nu.edu.pk" required>
+              <div id="loginEmailError" class="invalid-feedback"></div>
+            </div>
+
+            <div class="mb-2">
+              <label for="loginPassword" class="form-label fw-semibold">Password</label>
+              <div class="input-group">
+                <input type="password" class="form-control" id="loginPassword" placeholder="Enter your password" required>
+                <button class="btn btn-outline-secondary" type="button" id="toggleLoginPassword" aria-label="Show password">Show</button>
+                <div id="loginPasswordError" class="invalid-feedback"></div>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <button type="button" id="demoLoginBtn" class="btn btn-link btn-sm p-0">Fill Sample Student</button>
+              <button type="button" class="btn btn-link btn-sm p-0" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal">
+                Forgot Password?
+              </button>
+            </div>
+
+            <div class="d-grid mb-3">
+              <button type="submit" class="btn btn-primary btn-lg">Login</button>
+            </div>
+          </form>
+
+          <hr>
+          <div class="text-center">
+            <span class="text-muted me-2">or Sign up:</span>
+            <button type="button" id="switchToSignupBtn" class="btn btn-outline-success">Sign Up</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1B. SIGN UP VIEW (Matches Vertical Prototype (Sign Up)) -->
+    <section id="signupSection" class="row justify-content-center d-none">
+      <div class="col-12 col-lg-7">
+        <div class="ms-card p-4 p-md-5">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="h3 fw-bold mb-0">Sign Up</h1>
+            <button type="button" id="switchToLoginBtn" class="btn btn-outline-secondary btn-sm">Back to Login</button>
+          </div>
+
+          <div id="signupAlert" class="alert d-none" role="alert" aria-live="polite"></div>
+
+          <form id="signupForm" novalidate>
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <label for="fullName" class="form-label fw-semibold">Full Name</label>
+                <input type="text" class="form-control" id="fullName" placeholder="Sania Altaf" required>
+                <div id="fullNameError" class="invalid-feedback"></div>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="signupEmail" class="form-label fw-semibold">Email Address</label>
+                <input type="email" class="form-control" id="signupEmail" placeholder="sania.altaf@gmail.com" required>
+                <div id="signupEmailError" class="invalid-feedback"></div>
+              </div>
+
+              <div class="col-12">
+                <label for="signupClinic" class="form-label fw-semibold">Preferred Campus Clinic</label>
+                <select class="form-select" id="signupClinic"></select>
+              </div>
+
+              <div class="col-12">
+                <label for="signupPassword" class="form-label fw-semibold">Password</label>
+                <div class="input-group">
+                  <input type="password" class="form-control" id="signupPassword" placeholder="Enter a strong password" required>
+                  <button class="btn btn-outline-secondary" type="button" id="toggleSignupPassword" aria-label="Show password">Show</button>
+                  <div id="signupPasswordError" class="invalid-feedback"></div>
+                </div>
+
+                <div class="mt-2" aria-live="polite">
+                  <div class="d-flex justify-content-between small mb-1">
+                    <span>Password Strength:</span>
+                    <strong id="strengthLabel">Not entered</strong>
+                  </div>
+                  <div class="progress" style="height: 8px;">
+                    <div id="strengthProgressBar" class="progress-bar bg-danger" role="progressbar" style="width: 0%;"></div>
+                  </div>
+                  <ul class="strength-rules mt-2">
+                    <li id="ruleLength" data-label="At least 8 characters">[ ] At least 8 characters</li>
+                    <li id="ruleUpper" data-label="At least 1 uppercase letter (A-Z)">[ ] At least 1 uppercase letter (A-Z)</li>
+                    <li id="ruleLower" data-label="At least 1 lowercase letter (a-z)">[ ] At least 1 lowercase letter (a-z)</li>
+                    <li id="ruleNumber" data-label="At least 1 number (0-9)">[ ] At least 1 number (0-9)</li>
+                    <li id="ruleSpecial" data-label="At least 1 special character (!@#$%^&*)">[ ] At least 1 special character (!@#$%^&*)</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <label for="confirmPassword" class="form-label fw-semibold">Confirm Password</label>
+                <div class="input-group">
+                  <input type="password" class="form-control" id="confirmPassword" placeholder="Re-enter strong password" disabled required>
+                  <button class="btn btn-outline-secondary" type="button" id="toggleConfirmPassword" aria-label="Show confirm password">Show</button>
+                  <div id="confirmPasswordError" class="invalid-feedback"></div>
+                </div>
+                <div id="confirmHint" class="form-text text-muted">Enter a Strong password above before confirming.</div>
+                <div id="passwordMatchStatus" class="form-text" aria-live="polite"></div>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="phoneNo" class="form-label fw-semibold">Phone no</label>
+                <input type="tel" class="form-control" id="phoneNo" placeholder="0300-0000000" required>
+                <div id="phoneNoError" class="invalid-feedback"></div>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="backupPhoneNo" class="form-label fw-semibold">Backup Phone no</label>
+                <input type="tel" class="form-control" id="backupPhoneNo" placeholder="0300-1111111" required>
+                <div id="backupPhoneNoError" class="invalid-feedback"></div>
+              </div>
+
+              <div class="col-12">
+                <label for="address" class="form-label fw-semibold">Address</label>
+                <input type="text" class="form-control" id="address" placeholder="House 4, Islamabad" required>
+                <div id="addressError" class="invalid-feedback"></div>
+              </div>
+
+              <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center">
+                  <label for="permanentAddress" class="form-label fw-semibold mb-1">Permanent Address</label>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="sameAsCurrentAddress">
+                    <label class="form-check-label small" for="sameAsCurrentAddress">Same as current address</label>
+                  </div>
+                </div>
+                <input type="text" class="form-control" id="permanentAddress" placeholder="House 4, Islamabad" required>
+                <div id="permanentAddressError" class="invalid-feedback"></div>
+              </div>
+
+              <div class="col-12 d-grid mt-3">
+                <button type="submit" class="btn btn-success btn-lg">Sign Up</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Forgot Password Modal -->
+  <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="forgotModalLabel">Forgot Password?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          Visit the MediSlot F-8 campus clinic desk with your student ID or call <strong>0300-0000000</strong> (9:00am - 8:00pm) to reset your password.
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="ms-footer py-3 mt-auto">
+    <div class="container text-center">
+      MediSlot - F8 | 0300-0000000 | Opens: 9:00am | Closes: 8:00pm | &copy; MediSlot 2026
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>

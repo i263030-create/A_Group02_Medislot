@@ -1,0 +1,144 @@
+/* =========================================================
+   MediSlot Custom Stylesheet (Used with Bootstrap 5)
+   ========================================================= */
+
+:root {
+  --ms-primary: #0d6efd;
+  --ms-teal: #0f766e;
+  --ms-bg: #f4f8fb;
+  --ms-surface: #ffffff;
+  --ms-text: #1e293b;
+  --ms-muted: #64748b;
+  --ms-border: #cbd5e1;
+}
+
+body.text-small { font-size: 14px; }
+body.text-normal { font-size: 16px; }
+body.text-large { font-size: 18px; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--ms-bg);
+  color: var(--ms-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+main {
+  flex: 1;
+}
+
+/* Visible keyboard focus states for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+.ms-navbar {
+  background-color: var(--ms-surface);
+  border-bottom: 2px solid var(--ms-border);
+}
+
+.ms-tagline {
+  background-color: #e6f4f1;
+  color: #0f5132;
+  border-bottom: 1px solid #badbcc;
+  font-size: 0.95rem;
+}
+
+.ms-card {
+  background-color: var(--ms-surface);
+  border: 1px solid var(--ms-border);
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+.ms-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: #e0f2fe;
+  color: #0a58ca;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.85rem;
+  font-weight: 700;
+  border: 2px solid var(--ms-primary);
+}
+
+.strength-rules {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
+  font-size: 0.875rem;
+}
+
+.strength-rules li {
+  color: var(--ms-muted);
+  margin-bottom: 0.2rem;
+}
+
+.strength-rules li.passed {
+  color: #15803d;
+  font-weight: 600;
+}
+
+.ms-footer {
+  background-color: var(--ms-surface);
+  border-top: 2px solid var(--ms-border);
+  color: var(--ms-muted);
+  font-size: 0.9rem;
+}
+
+/* =========================================================
+   Dark Mode (Controlled on Profile page & saved globally)
+   ========================================================= */
+body.dark-mode {
+  --ms-bg: #0f172a;
+  --ms-surface: #1e293b;
+  --ms-text: #f1f5f9;
+  --ms-muted: #94a3b8;
+  --ms-border: #334155;
+}
+
+body.dark-mode .ms-tagline {
+  background-color: #134e4a;
+  color: #ccfbf1;
+  border-bottom-color: #115e59;
+}
+
+body.dark-mode .navbar-light .navbar-nav .nav-link {
+  color: #e2e8f0;
+}
+
+body.dark-mode .navbar-light .navbar-toggler {
+  background-color: #cbd5e1;
+}
+
+body.dark-mode .form-control,
+body.dark-mode .form-select {
+  background-color: #0f172a;
+  color: #f8fafc;
+  border-color: #475569;
+}
+
+body.dark-mode .form-control:disabled {
+  background-color: #1e293b;
+  color: #64748b;
+}
+
+body.dark-mode .modal-content,
+body.dark-mode .list-group-item {
+  background-color: #1e293b;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+
+body.dark-mode .text-muted {
+  color: #94a3b8 !important;
+}
