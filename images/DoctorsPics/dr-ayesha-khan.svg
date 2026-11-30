@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Illustration of Dr. Ayesha Khan">
+  <rect width="160" height="160" fill="#eff6ff"/>
+  <circle cx="80" cy="82" r="68" fill="#dbeafe"/>
+  <!-- Back hair -->
+  <path d="M44 64 C42 32, 118 32, 116 64 L120 112 C110 118, 50 118, 40 112 Z" fill="#2c1b18"/>
+  <!-- Shirt & white coat -->
+  <path d="M26 160 C28 122, 48 110, 80 110 C112 110, 132 122, 134 160 Z" fill="#2563eb"/>
+  <path d="M24 160 C26 122, 46 110, 67 108 L80 146 L93 108 C114 110, 134 122, 136 160 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M67 108 L55 126 L68 131 L80 146 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M93 108 L105 126 L92 131 L80 146 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <!-- Neck -->
+  <path d="M70 91 v18 c0 6 20 6 20 0 v-18 z" fill="#d99b72"/>
+  <ellipse cx="80" cy="96" rx="10" ry="4" fill="#b87b54" opacity="0.4"/>
+  <!-- Stethoscope -->
+  <path d="M59 109 C64 122, 96 122, 101 109" fill="none" stroke="#334155" stroke-width="3.8" stroke-linecap="round"/>
+  <path d="M59 109 C51 118, 50 130, 56 139" fill="none" stroke="#334155" stroke-width="3.8" stroke-linecap="round"/>
+  <path d="M101 109 C109 118, 110 130, 104 139" fill="none" stroke="#334155" stroke-width="3.8" stroke-linecap="round"/>
+  <circle cx="56" cy="140" r="3.2" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="104" cy="140" r="6.5" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+  <circle cx="104" cy="140" r="2.6" fill="#e2e8f0"/>
+  <!-- Face -->
+  <circle cx="52" cy="68" r="6.5" fill="#d99b72"/>
+  <circle cx="108" cy="68" r="6.5" fill="#d99b72"/>
+  <ellipse cx="80" cy="66" rx="27" ry="32" fill="#d99b72"/>
+  <!-- Front hair -->
+  <path d="M52 62 C52 34, 108 34, 108 62 C102 48, 86 44, 72 48 C62 51, 56 56, 52 62 Z" fill="#2c1b18"/>
+  <!-- Features -->
+  <path d="M63 57 Q69 54 75 57" fill="none" stroke="#2c1b18" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M85 57 Q91 54 97 57" fill="none" stroke="#2c1b18" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="69" cy="65" r="3.1" fill="#1e293b"/>
+  <circle cx="91" cy="65" r="3.1" fill="#1e293b"/>
+  <circle cx="70" cy="63.8" r="1" fill="#ffffff"/>
+  <circle cx="92" cy="63.8" r="1" fill="#ffffff"/>
+  <path d="M80 65 Q78 73 82 74" fill="none" stroke="#b87b54" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="62" cy="74" rx="4.5" ry="2.4" fill="#f43f5e" opacity="0.18"/>
+  <ellipse cx="98" cy="74" rx="4.5" ry="2.4" fill="#f43f5e" opacity="0.18"/>
+  <path d="M70 81 Q80 89 90 81" fill="none" stroke="#7c2d12" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

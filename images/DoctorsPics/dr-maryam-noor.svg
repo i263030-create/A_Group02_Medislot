@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Illustration of Dr. Maryam Noor">
+  <rect width="160" height="160" fill="#eff6ff"/>
+  <circle cx="80" cy="82" r="68" fill="#dbeafe"/>
+  <!-- Hijab outer drape -->
+  <path d="M44 68 C44 30, 116 30, 116 68 L120 116 C106 126, 54 126, 40 116 Z" fill="#1e40af"/>
+  <!-- Shirt & white coat -->
+  <path d="M26 160 C28 122, 48 110, 80 110 C112 110, 132 122, 134 160 Z" fill="#3b82f6"/>
+  <path d="M24 160 C26 122, 46 110, 67 108 L80 146 L93 108 C114 110, 134 122, 136 160 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M67 108 L55 126 L68 131 L80 146 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M93 108 L105 126 L92 131 L80 146 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <!-- Hijab neck wrap -->
+  <path d="M52 88 C58 110, 102 110, 108 88 L108 116 C92 124, 68 124, 52 116 Z" fill="#2563eb"/>
+  <!-- Stethoscope -->
+  <path d="M59 109 C64 122, 96 122, 101 109" fill="none" stroke="#334155" stroke-width="3.8" stroke-linecap="round"/>
+  <path d="M59 109 C51 118, 50 130, 56 139" fill="none" stroke="#334155" stroke-width="3.8" stroke-linecap="round"/>
+  <path d="M101 109 C109 118, 110 130, 104 139" fill="none" stroke="#334155" stroke-width="3.8" stroke-linecap="round"/>
+  <circle cx="56" cy="140" r="3.2" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="104" cy="140" r="6.5" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+  <circle cx="104" cy="140" r="2.6" fill="#e2e8f0"/>
+  <!-- Face inside hijab -->
+  <ellipse cx="80" cy="68" rx="25" ry="29" fill="#d69e76"/>
+  <path d="M55 58 C60 44, 100 44, 105 58 C96 48, 64 48, 55 58 Z" fill="#1e40af"/>
+  <!-- Features -->
+  <path d="M64 58 Q69 55 75 58" fill="none" stroke="#2c1b18" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M85 58 Q91 55 96 58" fill="none" stroke="#2c1b18" stroke-width="2.1" stroke-linecap="round"/>
+  <circle cx="70" cy="66" r="3" fill="#1e293b"/>
+  <circle cx="90" cy="66" r="3" fill="#1e293b"/>
+  <circle cx="71" cy="64.8" r="1" fill="#ffffff"/>
+  <circle cx="91" cy="64.8" r="1" fill="#ffffff"/>
+  <path d="M80 66 Q78 73 82 74" fill="none" stroke="#b37b54" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="63" cy="75" rx="4.2" ry="2.2" fill="#f43f5e" opacity="0.18"/>
+  <ellipse cx="97" cy="75" rx="4.2" ry="2.2" fill="#f43f5e" opacity="0.18"/>
+  <path d="M71 81 Q80 88 89 81" fill="none" stroke="#7c2d12" stroke-width="2.3" stroke-linecap="round"/>
+</svg>
