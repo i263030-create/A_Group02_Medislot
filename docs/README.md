@@ -51,4 +51,4 @@ Built from the `temp/horizontal p1.jpeg` (desktop) and `temp/vertical p1.jpeg` (
 
 ## Documentation
 
-- [AI Usage Log (AI_LOG.md)](AI_LOG.md) — Transparent record of AI assistance, affected files, and human verification across project stages.
+- [AI Usage Log (i263268.md)](../ai-logs/i263268.md) — Transparent record of AI assistance, affected files, and human verification across project stages.
