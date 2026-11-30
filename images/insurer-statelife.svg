@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 64" fill="none" aria-hidden="true">
+  <rect width="140" height="64" rx="8" fill="#f2f6fc"/>
+  <polygon points="34,17 47,26 42,45 26,45 21,26" fill="#dbeafe" stroke="#1e66f5" stroke-width="2.2" stroke-linejoin="round"/>
+  <circle cx="34" cy="33" r="4.5" fill="#0d9488"/>
+  <text x="55" y="30" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#162b4d">STATE</text>
+  <text x="55" y="43" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#516079">LIFE</text>
+</svg>

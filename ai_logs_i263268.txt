@@ -1,0 +1,114 @@
+prompt 1
+I am building a multi-page frontend web project and need you to scaffold the project structure and build Page 1 and Page 2 today based on my UI prototypes.
+
+First, inspect the prototype images located in the `_temp_prototypes/` folder in the root directory. Use those visual designs, layouts, color schemes, and component structures as the exact reference for building the pages.
+
+Execute the following tasks in order:
+
+1. **Create the Project Directory Structure:**
+   - `css/` (create `styles.css` for global variables, reset, typography, layout, and reusable components)
+   - `js/` (create `main.js` for navigation, interactive UI states, and shared functionality)
+   - `pages/` (for secondary HTML pages, including `page2.html`)
+   - `images/` (for production assets/icons/placeholders used by the site)
+   - `docs/` (create `README.md` documenting the folder structure, page overview, and setup instructions)
+   - Root `index.html` (this will serve as **Page 1**)
+
+2. **Build Page 1 (`index.html`) & Page 2 (`pages/page2.html`):**
+   - Match the visual layout, sections, typography, spacing, and hierarchy shown in the prototype images in `_temp_prototypes/`.
+   - Use clean, semantic HTML5 and modern, responsive CSS3 (Flexbox/Grid, CSS custom properties for colors/fonts).
+   - Ensure all relative file paths between `index.html`, `pages/page2.html`, `css/styles.css`, `js/main.js`, and `images/` work properly, including working navigation links between Page 1 and Page 2.
+   - Add clean, well-commented JavaScript in `js/main.js` to handle any interactive elements visible in the prototypes (e.g., mobile menus, modals, tabs, buttons, or form validation).
+
+3. **Keep `_temp_prototypes/` Untouched:**
+   - Do not move or delete `_temp_prototypes/`—only read from it as design reference and place any clean/exportable site assets into `images/`.
+
+Before writing the code, briefly list the prototype files you found in `_temp_prototypes/` and confirm which image maps to Page 1 and which maps to Page 2. Then generate all folders and files.
+
+prompt 2
+Page 1 (`index.html`) is complete. Now I need you to build **Page 2** (`pages/page2.html`) using the existing project architecture and styling.
+
+First, inspect the existing codebase (`index.html`, `css/styles.css`, `js/main.js`, and `images/`) to match the established design system, CSS custom properties, header/footer layout, and coding conventions. Next, inspect the Page 2 prototype image in `_temp_prototypes/`.
+
+Execute the following tasks:
+
+1. **Create `pages/page2.html`:**
+   - Replicate the layout, sections, typography, spacing, and components shown in the Page 2 prototype image inside `_temp_prototypes/`.
+   - Reuse the shared navigation bar, footer, and global component classes from `index.html` and `css/styles.css` so both pages feel completely cohesive.
+   - Verify all relative paths (`../css/styles.css`, `../js/main.js`, `../images/...`, and `../index.html`) work properly from inside the `pages/` directory.
+   - Update the navigation links in both `index.html` and `pages/page2.html` so users can seamlessly switch between Page 1 and Page 2 (with active-state styling on the current page's nav link).
+
+2. **Update `css/styles.css` & `js/main.js`:**
+   - Add any Page 2-specific styles cleanly at the bottom of `css/styles.css` (or in a dedicated section) without breaking Page 1's layout.
+   - Add interactive JavaScript in `js/main.js` for any buttons, forms, tabs, modals, or dynamic UI elements visible in the Page 2 prototype.
+   - Save any required icons or placeholder visuals into `images/`.
+
+3. **Keep `_temp_prototypes/` Untouched:**
+   - Only read from `_temp_prototypes/` as visual reference; do not modify or move files inside it.
+
+Before generating the code, confirm which prototype file in `_temp_prototypes/` you are using for Page 2 and outline the main sections you will build. Then create and update all necessary files.
+
+Prompt 3
+Page 1 (`index.html`) and Page 2 (`pages/page2.html`) are complete. Now I need you to build **Page 3** (`pages/page3.html`) using the existing project architecture and styling.
+
+First, inspect the existing codebase (`index.html`, `pages/page2.html`, `css/styles.css`, `js/main.js`, and `images/`) to match the established design system, CSS custom properties, header/footer layout, and coding conventions. Next, inspect the Page 3 prototype image in the `temp/` folder.
+
+Execute the following tasks:
+
+1. **Create `pages/page3.html`:**
+   - Replicate the layout, sections, typography, spacing, and components shown in the Page 3 prototype image inside `temp/`.
+   - Reuse the shared navigation bar, footer, and global component classes from `index.html` and `css/styles.css` so all three pages feel completely cohesive.
+   - Verify all relative paths (`../css/styles.css`, `../js/main.js`, `../images/...`, `../index.html`, and `./page2.html`) work properly from inside the `pages/` directory.
+   - Update the navigation links across `index.html`, `pages/page2.html`, and `pages/page3.html` so users can seamlessly navigate between all three pages (with active-state styling on the current page's nav link).
+
+2. **Update `css/styles.css` & `js/main.js`:**
+   - Add any Page 3-specific styles cleanly at the bottom of `css/styles.css` without breaking Page 1 or Page 2 layouts.
+   - Add interactive JavaScript in `js/main.js` for any buttons, forms, tabs, modals, or dynamic UI elements visible in the Page 3 prototype.
+   - Save any required icons or placeholder visuals into `images/`.
+
+3. **Keep `temp/` Untouched & Skip Browser/Python Checks:**
+   - Only read from `temp/` as visual reference; do not modify or move files inside it.
+   - Do NOT run Python scripts or attempt to launch a browser to verify—just generate and update the files cleanly and summarize what you built.
+
+Before generating the code, confirm which prototype file in `temp/` you are using for Page 3 and outline the main sections you will build.
+
+prompt 4
+I need to replace the current logo across all of my webpages with the new `logo` image file that is already located inside the `images/` folder.
+
+Execute the following tasks in order:
+
+1. **Locate the New Logo Asset:**
+   - Check the `images/` folder to find the file named `logo` (regardless of its file extension, such as `.png`, `.jpg`, `.svg`, or `.webp`). Note its exact filename and extension.
+
+2. **Update the Logo Across All Pages:**
+   - Inspect `index.html`, `pages/page2.html`, and `pages/page3.html` (as well as `css/styles.css` or `js/main.js` if the logo is referenced there).
+   - Replace every instance of the old logo (such as in the navbar header, footer, or favicon) with the new `logo` file from `images/`.
+   - Ensure the relative paths are accurate for each file location:
+     - `images/logo.<ext>` inside `index.html`
+     - `../images/logo.<ext>` inside `pages/page2.html` and `pages/page3.html`
+   - Adjust the CSS sizing (`height`, `width`, `object-fit: contain`) if needed so the new logo fits cleanly in the header/footer without stretching or overflowing.
+
+3. **Skip Browser/Python Verification:**
+   - Do NOT run Python scripts or launch a browser to verify—just apply the file changes and summarize which files and line references were updated.
+
+prompt 5
+I need to create an AI usage log file in my project documentation to transparently record how AI tools were used during development.
+
+Execute the following tasks in order:
+
+1. **Create `docs/AI_LOG.md`:**
+   - Inspect the existing project files (`index.html`, `pages/page2.html`, `pages/page3.html`, `css/styles.css`, `js/main.js`, and `docs/README.md`) to understand the features, pages, and components built in this repository.
+   - Create a well-structured Markdown file at `docs/AI_LOG.md` containing:
+     - **Header & Overview:** Project title, date, and a brief note stating that AI assistance (Antigravity CLI / Gemini) was used in accordance with course/project guidelines.
+     - **Summary Table of AI Usage:** Columns for `Date / Stage`, `Tool Used`, `Prompt / Task Summary`, `Files Affected`, and `Human Review & Verification` covering:
+       1. Project scaffolding & directory setup (`css/`, `js/`, `pages/`, `images/`, `docs/`)
+       2. Page 1 (`index.html`) layout, styling, and interactive JS from UI prototypes
+       3. Page 2 (`pages/page2.html`) layout, styles, and interactive features
+       4. Page 3 (`pages/page3.html`) layout, styles, and navigation integration
+       5. Asset & branding updates (`images/logo` integration across all pages)
+     - **Human Contributions & Verification Note:** A concise section confirming that UI prototypes, design decisions, code review, testing, and Git version control were managed and verified by the team/group leader.
+
+2. **Link `AI_LOG.md` in `docs/README.md`:**
+   - If `docs/README.md` exists, add a brief bullet point or link under the documentation section referencing `AI_LOG.md`.
+
+3. **Skip Browser/Python Verification:**
+   - Do NOT run Python scripts or launch a browser to verify—just create/update the Markdown files cleanly and summarize what you added.
