@@ -1,5 +1,5 @@
-/* ==========================================================================
-   MediSlot — Home Page Data Arrays
+﻿/* ==========================================================================
+   MediSlot â€” Home Page Data Arrays
    All lists and cards on index.html are generated from these JS arrays.
    ========================================================================== */
 
@@ -134,3 +134,4 @@ var TESTIMONIALS_DATA = [
     quote: "Dr. Sara made my son feel completely comfortable. Best clinic experience in Health City."
   }
 ];
+
