@@ -48,3 +48,7 @@ Built from the `temp/horizontal p1.jpeg` (desktop) and `temp/vertical p1.jpeg` (
    ```
    or with VS Code **Live Server**.
 3. No build step or external dependencies are required.
+
+## Documentation
+
+- [AI Usage Log (AI_LOG.md)](AI_LOG.md) — Transparent record of AI assistance, affected files, and human verification across project stages.
