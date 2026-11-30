@@ -22,7 +22,7 @@
       title: "5 Habits for a Healthy Heart",
       readTime: "4 min read",
       author: "Dr. Ayesha Khan",
-      image: "images/article-heart.svg",
+      image: "../images/article-heart.svg",
       paragraphs: [
         "Small daily routines make the biggest difference for long-term cardiovascular health. Aim for at least 30 minutes of brisk walking or moderate movement five days a week to strengthen your heart muscle and improve circulation.",
         "Balance your plate with leafy greens, whole grains, fatty fish, and unsalted nuts while cutting back on hidden sodium in packaged snacks. Keeping blood pressure and cholesterol in healthy ranges reduces strain on your arteries.",
@@ -35,7 +35,7 @@
       title: "Sun Protection in Summer",
       readTime: "5 min read",
       author: "MediSlot Care Team",
-      image: "images/article-skin.svg",
+      image: "../images/article-skin.svg",
       paragraphs: [
         "High UV index days can cause sunburn and cumulative skin damage in less than 20 minutes. Apply a broad-spectrum SPF 30 or higher sunscreen generously 15 minutes before stepping outdoors, and reapply every two hours or after sweating.",
         "Whenever possible, seek shade between 11 a.m. and 4 p.m. and pair sunscreen with wide-brimmed hats, UV-filtering sunglasses, and breathable cotton sleeves.",
@@ -48,7 +48,7 @@
       title: "Easing Back Pain at a Desk",
       readTime: "6 min read",
       author: "MediSlot Care Team",
-      image: "images/article-bones.svg",
+      image: "../images/article-bones.svg",
       paragraphs: [
         "Sitting with a rounded lower back or craning your neck toward a laptop puts steady pressure on spinal discs. Adjust your chair so your feet rest flat on the floor and keep your monitor top at eye level.",
         "Follow the 30-2 rule: every 30 minutes of desk work, stand up and gently stretch your shoulders, chest, and hip flexors for 2 minutes.",
@@ -61,7 +61,7 @@
       title: "When to See a GP",
       readTime: "3 min read",
       author: "Dr. Saba",
-      image: "images/article-general.svg",
+      image: "../images/article-general.svg",
       paragraphs: [
         "Many mild viral colds improve with rest and hydration, but certain warning signs mean it is time to book a General Practitioner visit. High fever lasting beyond three days, shortness of breath, or unexplained fatigue should always be checked.",
         "Routine GP visits are equally valuable for preventive care—reviewing medications, checking lab trends, and catching early metabolic shifts before they become urgent.",
@@ -74,7 +74,7 @@
       title: "What to Eat in Ramadan",
       readTime: "6 min read",
       author: "MediSlot Care Team",
-      image: "images/article-nutrition.svg",
+      image: "../images/article-nutrition.svg",
       paragraphs: [
         "At Suhoor, choose slow-digesting complex carbohydrates such as oats, whole-wheat roti, or brown rice paired with protein like eggs, yogurt, or lentils to sustain energy through the day.",
         "Break your fast gently at Iftar with water and two to three dates, followed by a balanced meal with grilled protein and vegetables rather than deep-fried platters that trigger sluggishness and reflux.",
@@ -87,7 +87,7 @@
       title: "Why Annual Checkups Matter",
       readTime: "3 min read",
       author: "Dr. Omar Farooq",
-      image: "images/article-heart.svg",
+      image: "../images/article-heart.svg",
       paragraphs: [
         "Conditions such as hypertension, elevated cholesterol, and pre-diabetes rarely cause noticeable symptoms in their earliest stages. An annual checkup spots subtle changes years before complications arise.",
         "Reviewing baseline labs once a year lets your doctor compare trends over time rather than reacting to a single isolated reading.",
@@ -100,7 +100,7 @@
       title: "Understanding Good vs Bad Cholesterol",
       readTime: "5 min read",
       author: "Dr. Omar Farooq",
-      image: "images/article-heart.svg",
+      image: "../images/article-heart.svg",
       paragraphs: [
         "Not all cholesterol behaves the same way in your bloodstream. LDL cholesterol can gradually build up inside artery walls, while HDL cholesterol helps clear excess lipids back to the liver.",
         "Soluble fiber from oats, beans, apples, and flaxseed naturally lowers LDL, while regular aerobic exercise helps raise protective HDL levels.",
@@ -113,7 +113,7 @@
       title: "Preventing Dry Skin in Winter",
       readTime: "4 min read",
       author: "Dr. Hina Tariq",
-      image: "images/article-skin.svg",
+      image: "../images/article-skin.svg",
       paragraphs: [
         "Cold air and indoor heaters strip moisture from the skin barrier quickly. Swap very hot showers for lukewarm water and keep bathing under 10 minutes.",
         "Apply a fragrance-free ceramide or glycerin moisturizer onto slightly damp skin within three minutes of drying off to lock hydration in.",
@@ -126,7 +126,7 @@
       title: "Protecting Your Knees While Walking",
       readTime: "5 min read",
       author: "Dr. Kamran Siddiqui",
-      image: "images/article-bones.svg",
+      image: "../images/article-bones.svg",
       paragraphs: [
         "Walking is one of the gentlest ways to keep knee cartilage nourished, provided your footwear offers proper arch support and shock absorption.",
         "Strengthening your quadriceps and glutes with simple wall sits and straight-leg raises takes mechanical load off the knee joint itself.",
@@ -139,7 +139,7 @@
       title: "Sleep Hygiene for Busy Schedules",
       readTime: "4 min read",
       author: "Dr. Saba",
-      image: "images/article-general.svg",
+      image: "../images/article-general.svg",
       paragraphs: [
         "Your body clock thrives on a steady wake-up time, even on weekends. Keeping your bedroom cool, dark, and quiet signals your brain to enter deeper restorative sleep stages.",
         "Avoid heavy meals and caffeine within six hours of bedtime, and dim bright phone screens 45 minutes before turning in.",
@@ -152,7 +152,7 @@
       title: "How Much Water Do You Really Need?",
       readTime: "3 min read",
       author: "MediSlot Care Team",
-      image: "images/article-nutrition.svg",
+      image: "../images/article-nutrition.svg",
       paragraphs: [
         "Hydration needs shift with heat, physical activity, and diet—around 2 to 2.5 liters from fluids and water-rich foods suits most healthy adults.",
         "Pale straw-colored urine is a practical everyday sign that you are well hydrated, while headaches and afternoon fatigue can reflect mild dehydration.",
@@ -165,7 +165,7 @@
       title: "Measuring Blood Pressure at Home",
       readTime: "4 min read",
       author: "Dr. Ayesha Khan",
-      image: "images/article-heart.svg",
+      image: "../images/article-heart.svg",
       paragraphs: [
         "Accurate home readings help your doctor tailor treatment without white-coat anxiety. Rest quietly for five minutes with your back supported and feet uncrossed before pressing start.",
         "Place the cuff directly over bare skin on your upper arm resting at heart level—never over thick sleeves.",
@@ -178,7 +178,7 @@
       title: "Common Acne Myths Debunked",
       readTime: "5 min read",
       author: "Dr. Hina Tariq",
-      image: "images/article-skin.svg",
+      image: "../images/article-skin.svg",
       paragraphs: [
         "Scrubbing your face harshly with abrasive soaps often worsens breakouts by irritating pores and triggering rebound oiliness. A gentle pH-balanced cleanser twice a day is plenty.",
         "Popping pimples pushes inflammation deeper and increases the risk of dark marks or scarring.",
@@ -191,7 +191,7 @@
       title: "Vitamin D and Bone Strength",
       readTime: "4 min read",
       author: "Dr. Kamran Siddiqui",
-      image: "images/article-bones.svg",
+      image: "../images/article-bones.svg",
       paragraphs: [
         "Vitamin D helps your body absorb dietary calcium and maintain strong bone mineral density across every decade of life.",
         "Office routines and indoor lifestyles mean low Vitamin D is common even in sunny climates. Fortified dairy, egg yolks, and fatty fish contribute modest amounts.",
@@ -204,7 +204,7 @@
       title: "Preparing for Seasonal Flu",
       readTime: "3 min read",
       author: "MediSlot Care Team",
-      image: "images/article-general.svg",
+      image: "../images/article-general.svg",
       paragraphs: [
         "Annual flu vaccination lowers your risk of severe respiratory illness and protects older family members and young children around you.",
         "Regular handwashing with soap for 20 seconds and avoiding touching your eyes or nose in crowded places cut transmission dramatically.",
@@ -217,7 +217,7 @@
       title: "Building a Balanced Work Lunch",
       readTime: "4 min read",
       author: "MediSlot Care Team",
-      image: "images/article-nutrition.svg",
+      image: "../images/article-nutrition.svg",
       paragraphs: [
         "A midday meal heavy in refined carbs often causes a 3 p.m. energy crash. Aim to fill half your container with colorful vegetables, a quarter with lean protein, and a quarter with whole grains.",
         "Prepping roasted chickpeas, grilled chicken strips, or boiled eggs ahead of time makes healthy weekday assembly effortless.",
@@ -230,7 +230,7 @@
       title: "How Chronic Stress Affects Your Heart",
       readTime: "5 min read",
       author: "Dr. Ayesha Khan",
-      image: "images/article-heart.svg",
+      image: "../images/article-heart.svg",
       paragraphs: [
         "Ongoing stress keeps adrenaline and cortisol elevated, nudging heart rate and blood pressure upward over time.",
         "Five minutes of slow box breathing, a brief outdoor walk without notifications, or talking with trusted friends helps reset your nervous system.",
@@ -243,7 +243,7 @@
       title: "Iron-Rich Foods to Boost Energy",
       readTime: "4 min read",
       author: "Dr. Saba",
-      image: "images/article-nutrition.svg",
+      image: "../images/article-nutrition.svg",
       paragraphs: [
         "Low iron stores are a frequent, overlooked reason for persistent tiredness, pale skin, and poor exercise stamina.",
         "Combine plant sources like spinach, lentils, and kidney beans with Vitamin C foods such as lemon juice, tomatoes, or oranges to boost absorption.",
