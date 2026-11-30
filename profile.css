@@ -1,0 +1,181 @@
+/* =========================================================
+   MediSlot Profile Stylesheet (css/profile.css)
+   Matches Navy Blue & White theme from css/login.css & css/appointments.css
+   ========================================================= */
+
+:root {
+  --navy-dark: #0b2545;
+  --navy-main: #13315c;
+  --navy-hover: #091d36;
+  --navy-light: #eef4fb;
+  --error-red: #b91c1c;
+  --error-bg: #fef2f2;
+  --error-border: #fca5a5;
+}
+
+/* Main Profile Card */
+.profile-card {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-top: 5px solid var(--navy-dark);
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 24px rgba(11, 37, 69, 0.1);
+}
+
+.profile-title,
+.section-heading {
+  color: var(--navy-dark);
+}
+
+/* Round User Icon Badge */
+.profile-avatar-circle {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background-color: var(--navy-light);
+  color: var(--navy-dark);
+  border: 2px solid var(--navy-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Profile Details List */
+.profile-details dt {
+  color: #475569;
+  font-weight: 600;
+  margin-bottom: 0.65rem;
+}
+
+.profile-details dd {
+  color: #1e293b;
+  margin-bottom: 0.65rem;
+}
+
+/* Navy Blue Primary Button */
+.btn-navy {
+  background-color: var(--navy-dark);
+  border-color: var(--navy-dark);
+  color: #ffffff;
+}
+
+.btn-navy:hover,
+.btn-navy:active {
+  background-color: var(--navy-hover);
+  border-color: var(--navy-hover);
+  color: #ffffff;
+}
+
+/* Navy Blue Outline Button */
+.btn-outline-navy {
+  color: var(--navy-dark);
+  border-color: var(--navy-dark);
+  background-color: #ffffff;
+}
+
+.btn-outline-navy:hover,
+.btn-outline-navy:active,
+.btn-outline-navy.active-size {
+  background-color: var(--navy-dark);
+  border-color: var(--navy-dark);
+  color: #ffffff;
+}
+
+/* Consulted Doctor Pill */
+.doctor-badge {
+  background-color: var(--navy-light);
+  color: var(--navy-dark);
+  border: 1px solid #bfdbfe;
+  font-weight: 600;
+}
+
+/* Modal Navy Header */
+.profile-modal {
+  border: 1px solid #cbd5e1;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.profile-modal-header {
+  background-color: var(--navy-dark);
+  color: #ffffff;
+}
+
+/* Red Validation Messages */
+.field-error {
+  color: var(--error-red);
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-top: 0.25rem;
+  min-height: 1.1rem;
+}
+
+.form-control.is-invalid {
+  border-color: var(--error-red);
+  background-color: #fffafa;
+}
+
+.form-error-box {
+  background-color: var(--error-bg);
+  color: var(--error-red);
+  border: 1px solid var(--error-border);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+/* Visible Keyboard Focus Outlines for Accessibility */
+.profile-card a:focus-visible,
+.profile-card button:focus-visible,
+.profile-card input:focus-visible,
+.profile-modal button:focus-visible,
+.profile-modal input:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* Dark Mode Readability Overrides for Profile Page */
+body.dark-mode .profile-avatar-circle {
+  background-color: #0f172a;
+  color: #93c5fd;
+  border-color: #93c5fd;
+}
+
+body.dark-mode .profile-details dt {
+  color: #94a3b8;
+}
+
+body.dark-mode .profile-details dd {
+  color: #f1f5f9;
+}
+
+body.dark-mode .doctor-badge {
+  background-color: #0f172a;
+  color: #93c5fd;
+  border-color: #3b82f6;
+}
+
+body.dark-mode .btn-outline-navy.active-size {
+  background-color: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+body.dark-mode .form-control.is-invalid {
+  background-color: #2a1215;
+  color: #fecaca;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 576px) {
+  .profile-card {
+    padding: 1.25rem !important;
+  }
+
+  .profile-avatar-circle {
+    width: 56px;
+    height: 56px;
+  }
+}

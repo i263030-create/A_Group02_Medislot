@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login / Sign Up - MediSlot</title>
+  <!-- Bootstrap 5 CSS (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Shared project styles and page-specific login styles (relative paths) -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+  <!-- Shared Header & Navigation reused from MediSlot project -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-light ms-navbar" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand" href="../index.html">
+          <img src="../images/medislot-logo.svg" alt="MediSlot - Your Health, Our Priority" height="50">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+          aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Doctors</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Services &amp; Fees</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Book Appointment</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle active" href="#" id="myAccountMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                My Account
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="myAccountMenu">
+                <li><a class="dropdown-item active" aria-current="page" href="login.html">Login / Sign Up</a></li>
+                <li><a class="dropdown-item" href="appointments.html">My Appointments</a></li>
+                <li><a class="dropdown-item" href="profile.html">Profile</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#">Health Hub</a></li>
+          </ul>
+          <a href="appointments.html" class="btn btn-primary fw-semibold">Book Now!</a>
+        </div>
+      </div>
+    </nav>
+    <div class="ms-tagline py-2 text-center px-3">
+      MediSlot: A Student friendly Clinic where you can find a doctor, book a slot and track your visits online
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container my-5 auth-main">
+    <div class="row justify-content-center w-100">
+      <div class="col-12 col-sm-10 col-md-8 col-lg-5">
+
+        <!-- ALREADY LOGGED IN VIEW (shown if a user session exists in localStorage) -->
+        <section id="alreadyLoggedInView" class="auth-card p-4 p-md-5 text-center d-none" aria-labelledby="alreadyLoggedInHeading">
+          <h1 id="alreadyLoggedInHeading" class="h3 fw-bold auth-title mb-3">You are already logged in</h1>
+          <p id="loggedInUserInfo" class="text-muted mb-4"></p>
+          <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+            <a href="profile.html" class="btn btn-navy px-4">Go to Profile</a>
+            <button type="button" id="logoutBtn" class="btn btn-outline-danger px-4">Logout</button>
+          </div>
+        </section>
+
+        <!-- 1. LOGIN VIEW (shown first by default) -->
+        <section id="loginView" class="auth-card p-4 p-md-5" aria-labelledby="loginHeading">
+          <h1 id="loginHeading" class="h3 fw-bold text-center auth-title mb-4">Welcome, User!</h1>
+
+          <form id="loginForm" novalidate>
+            <!-- Email Field -->
+            <div class="mb-3">
+              <label for="loginEmail" class="form-label fw-semibold">Email</label>
+              <input
+                type="email"
+                class="form-control"
+                id="loginEmail"
+                name="loginEmail"
+                placeholder="student@example.com"
+                autocomplete="email"
+                aria-describedby="loginEmailError"
+                required>
+              <div id="loginEmailError" class="field-error" aria-live="polite"></div>
+            </div>
+
+            <!-- Password Field with Show/Hide Eye Icon -->
+            <div class="mb-2">
+              <label for="loginPassword" class="form-label fw-semibold">Password</label>
+              <div class="input-group">
+                <input
+                  type="password"
+                  class="form-control"
+                  id="loginPassword"
+                  name="loginPassword"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  aria-describedby="loginPasswordError"
+                  required>
+                <button
+                  type="button"
+                  id="toggleLoginPassword"
+                  class="btn btn-outline-secondary password-toggle-btn"
+                  aria-label="Show password"
+                  aria-pressed="false">
+                  <!-- Eye Open Icon (inline SVG, no external icon library needed) -->
+                  <svg class="eye-icon eye-open" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z"/>
+                    <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"/>
+                  </svg>
+                  <!-- Eye Slash Icon (hidden by default) -->
+                  <svg class="eye-icon eye-closed d-none" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M13.359 11.238C15.06 9.72 16 8 16 8s-3-5.5-8-5.5a7 7 0 0 0-2.79.588l.77.771A6 6 0 0 1 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755q-.247.248-.517.486z"/>
+                    <path d="M11.297 9.176a3.5 3.5 0 0 0-4.474-4.474l.823.823a2.5 2.5 0 0 1 2.829 2.829zm-2.943 1.299.822.822a3.5 3.5 0 0 1-4.474-4.474l.823.823a2.5 2.5 0 0 0 2.829 2.829"/>
+                    <path d="M3.35 5.47q-.27.24-.518.487A13 13 0 0 0 1.172 8l.195.288c.335.48.83 1.12 1.465 1.755C4.121 11.332 5.881 12.5 8 12.5c.716 0 1.39-.133 2.02-.36l.77.772A7 7 0 0 1 8 13.5C3 13.5 0 8 0 8s.939-1.721 2.641-3.238l.708.709zm10.296 8.884-12-12 .708-.708 12 12z"/>
+                  </svg>
+                </button>
+              </div>
+              <div id="loginPasswordError" class="field-error" aria-live="polite"></div>
+            </div>
+
+            <!-- Forgot Password Link -->
+            <div class="mb-3">
+              <a href="#" id="forgotPasswordLink" class="auth-link small">Forgot Password?</a>
+              <div id="forgotPasswordBox" class="alert alert-info mt-2 py-2 px-3 small d-none" role="status" aria-live="polite">
+                Forgot your password? Visit the MediSlot F8 clinic reception or call <strong>0300-0000000</strong> with your student ID to reset it.
+              </div>
+            </div>
+
+            <!-- Login Form-Level Error Box -->
+            <div id="loginFormError" class="form-error-box d-none mb-3" role="alert" aria-live="polite"></div>
+
+            <!-- Login Button -->
+            <div class="d-grid mb-4">
+              <button type="submit" class="btn btn-navy btn-lg fw-semibold">Login</button>
+            </div>
+          </form>
+
+          <!-- Switch to Sign Up -->
+          <div class="text-center border-top pt-3">
+            <p class="mb-2 text-muted">or Sign up:</p>
+            <button type="button" id="switchToSignupBtn" class="btn btn-outline-navy px-4 fw-semibold">
+              Sign Up
+            </button>
+          </div>
+        </section>
+
+        <!-- 2. SIGN UP VIEW (hidden by default; shown when switching without page reload) -->
+        <section id="signupView" class="auth-card p-4 p-md-5 d-none" aria-labelledby="signupHeading">
+          <h1 id="signupHeading" class="h3 fw-bold text-center auth-title mb-4">Create Account</h1>
+
+          <!-- State 4: Success Box (shown for 2 seconds after valid sign up) -->
+          <div id="signupSuccessBox" class="success-box text-center p-4 mb-3 d-none" role="status" aria-live="polite">
+            <div class="success-icon-wrap mx-auto mb-2" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
+              </svg>
+            </div>
+            <h2 class="h4 fw-bold mb-1">Success!</h2>
+            <p class="mb-0 fw-semibold">Signing you up!</p>
+          </div>
+
+          <form id="signupForm" novalidate>
+            <!-- 1. Full Name -->
+            <div class="mb-3">
+              <label for="signupFullName" class="form-label fw-semibold">Full Name</label>
+              <input
+                type="text"
+                class="form-control"
+                id="signupFullName"
+                name="signupFullName"
+                placeholder="Enter your full name"
+                autocomplete="name"
+                aria-describedby="signupFullNameError"
+                required>
+              <div id="signupFullNameError" class="field-error" aria-live="polite"></div>
+            </div>
+
+            <!-- 2. Email Address -->
+            <div class="mb-3">
+              <label for="signupEmail" class="form-label fw-semibold">Email Address</label>
+              <input
+                type="email"
+                class="form-control"
+                id="signupEmail"
+                name="signupEmail"
+                placeholder="student@example.com"
+                autocomplete="email"
+                aria-describedby="signupEmailError"
+                required>
+              <div id="signupEmailError" class="field-error" aria-live="polite"></div>
+            </div>
+
+            <!-- 3. Password (with Eye Icon) -->
+            <div class="mb-3">
+              <label for="signupPassword" class="form-label fw-semibold">Password</label>
+              <div class="input-group">
+                <input
+                  type="password"
+                  class="form-control"
+                  id="signupPassword"
+                  name="signupPassword"
+                  placeholder="At least 8 characters"
+                  autocomplete="new-password"
+                  aria-describedby="signupPasswordError"
+                  required>
+                <button
+                  type="button"
+                  id="toggleSignupPassword"
+                  class="btn btn-outline-secondary password-toggle-btn"
+                  aria-label="Show password"
+                  aria-pressed="false">
+                  <svg class="eye-icon eye-open" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z"/>
+                    <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"/>
+                  </svg>
+                  <svg class="eye-icon eye-closed d-none" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M13.359 11.238C15.06 9.72 16 8 16 8s-3-5.5-8-5.5a7 7 0 0 0-2.79.588l.77.771A6 6 0 0 1 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755q-.247.248-.517.486z"/>
+                    <path d="M11.297 9.176a3.5 3.5 0 0 0-4.474-4.474l.823.823a2.5 2.5 0 0 1 2.829 2.829zm-2.943 1.299.822.822a3.5 3.5 0 0 1-4.474-4.474l.823.823a2.5 2.5 0 0 0 2.829 2.829"/>
+                    <path d="M3.35 5.47q-.27.24-.518.487A13 13 0 0 0 1.172 8l.195.288c.335.48.83 1.12 1.465 1.755C4.121 11.332 5.881 12.5 8 12.5c.716 0 1.39-.133 2.02-.36l.77.772A7 7 0 0 1 8 13.5C3 13.5 0 8 0 8s.939-1.721 2.641-3.238l.708.709zm10.296 8.884-12-12 .708-.708 12 12z"/>
+                  </svg>
+                </button>
+              </div>
+              <div id="signupPasswordError" class="field-error" aria-live="polite"></div>
+            </div>
+
+            <!-- 4. Confirm Password (with Eye Icon) -->
+            <div class="mb-3">
+              <label for="signupConfirmPassword" class="form-label fw-semibold">Confirm Password</label>
+              <div class="input-group">
+                <input
+                  type="password"
+                  class="form-control"
+                  id="signupConfirmPassword"
+                  name="signupConfirmPassword"
+                  placeholder="Re-enter your password"
+                  autocomplete="new-password"
+                  aria-describedby="signupConfirmPasswordError"
+                  required>
+                <button
+                  type="button"
+                  id="toggleConfirmPassword"
+                  class="btn btn-outline-secondary password-toggle-btn"
+                  aria-label="Show confirm password"
+                  aria-pressed="false">
+                  <svg class="eye-icon eye-open" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z"/>
+                    <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"/>
+                  </svg>
+                  <svg class="eye-icon eye-closed d-none" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M13.359 11.238C15.06 9.72 16 8 16 8s-3-5.5-8-5.5a7 7 0 0 0-2.79.588l.77.771A6 6 0 0 1 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755q-.247.248-.517.486z"/>
+                    <path d="M11.297 9.176a3.5 3.5 0 0 0-4.474-4.474l.823.823a2.5 2.5 0 0 1 2.829 2.829zm-2.943 1.299.822.822a3.5 3.5 0 0 1-4.474-4.474l.823.823a2.5 2.5 0 0 0 2.829 2.829"/>
+                    <path d="M3.35 5.47q-.27.24-.518.487A13 13 0 0 0 1.172 8l.195.288c.335.48.83 1.12 1.465 1.755C4.121 11.332 5.881 12.5 8 12.5c.716 0 1.39-.133 2.02-.36l.77.772A7 7 0 0 1 8 13.5C3 13.5 0 8 0 8s.939-1.721 2.641-3.238l.708.709zm10.296 8.884-12-12 .708-.708 12 12z"/>
+                  </svg>
+                </button>
+              </div>
+              <div id="signupConfirmPasswordError" class="field-error" aria-live="polite"></div>
+            </div>
+
+            <!-- 5. Phone No -->
+            <div class="mb-3">
+              <label for="signupPhone" class="form-label fw-semibold">Phone No</label>
+              <input
+                type="tel"
+                class="form-control"
+                id="signupPhone"
+                name="signupPhone"
+                placeholder="0300-0000000"
+                autocomplete="tel"
+                aria-describedby="signupPhoneError"
+                required>
+              <div id="signupPhoneError" class="field-error" aria-live="polite"></div>
+            </div>
+
+            <!-- 6. Backup Phone No -->
+            <div class="mb-3">
+              <label for="signupBackupPhone" class="form-label fw-semibold">Backup Phone No</label>
+              <input
+                type="tel"
+                class="form-control"
+                id="signupBackupPhone"
+                name="signupBackupPhone"
+                placeholder="0300-0000000"
+                autocomplete="tel"
+                aria-describedby="signupBackupPhoneError"
+                required>
+              <div id="signupBackupPhoneError" class="field-error" aria-live="polite"></div>
+            </div>
+
+            <!-- 7. Address -->
+            <div class="mb-3">
+              <label for="signupAddress" class="form-label fw-semibold">Address</label>
+              <input
+                type="text"
+                class="form-control"
+                id="signupAddress"
+                name="signupAddress"
+                placeholder="Current address (e.g., Sector F-8, Islamabad)"
+                autocomplete="street-address"
+                aria-describedby="signupAddressError"
+                required>
+              <div id="signupAddressError" class="field-error" aria-live="polite"></div>
+            </div>
+
+            <!-- 8. Permanent Address -->
+            <div class="mb-3">
+              <label for="signupPermanentAddress" class="form-label fw-semibold">Permanent Address</label>
+              <input
+                type="text"
+                class="form-control"
+                id="signupPermanentAddress"
+                name="signupPermanentAddress"
+                placeholder="Permanent home address"
+                autocomplete="street-address"
+                aria-describedby="signupPermanentAddressError"
+                required>
+              <div id="signupPermanentAddressError" class="field-error" aria-live="polite"></div>
+            </div>
+
+            <!-- State 3: Bottom Form Error Message -->
+            <div id="signupFormError" class="form-error-box d-none mb-3" role="alert" aria-live="polite"></div>
+
+            <!-- Submit Button -->
+            <div class="d-grid mb-3">
+              <button type="submit" class="btn btn-navy btn-lg fw-semibold">Sign Up</button>
+            </div>
+          </form>
+
+          <!-- Back to Login Link -->
+          <div class="text-center border-top pt-3">
+            <a href="#" id="backToLoginLink" class="auth-link fw-semibold">Back to Login</a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Shared Footer reused from MediSlot project -->
+  <footer class="ms-footer py-3 mt-auto">
+    <div class="container text-center">
+      MediSlot - F8 | 0300-0000000 | Opens: 9:00am | Closes: 8:00pm | &copy; MediSlot 2026
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle (CDN) and page script (relative path) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/login.js"></script>
+</body>
+</html>
